@@ -1,11 +1,11 @@
 {
  "cargas": {
   "massa_g": {
-   "base": 912,
-   "torre": 350,
-   "braco": 219,
-   "ante": 202,
-   "mao": 215
+   "base": 846,
+   "torre": 273,
+   "braco": 181,
+   "ante": 168,
+   "mao": 177
   },
   "pecas": {
    "base": [
@@ -15,11 +15,11 @@
     ],
     [
      "base_shell",
-     291.3
+     228.9
     ],
     [
      "faixa_frente",
-     7.9
+     7.8
     ],
     [
      "base_lid",
@@ -27,27 +27,27 @@
     ],
     [
      "pe_tpu",
-     2.1
+     1.6
     ],
     [
      "pe_tpu",
-     2.1
+     1.6
     ],
     [
      "pe_tpu",
-     2.1
+     1.6
     ],
     [
      "pe_tpu",
-     2.1
+     1.6
     ],
     [
      "pe_tpu",
-     2.1
+     1.6
     ],
     [
      "pe_tpu",
-     2.1
+     1.6
     ],
     [
      "sts3215",
@@ -61,7 +61,7 @@
    "torre": [
     [
      "turret",
-     197.9
+     128.5
     ],
     [
      "arco_torre",
@@ -81,11 +81,11 @@
     ],
     [
      "servo_cap",
-     11.3
+     7.8
     ],
     [
      "servo_cap",
-     11.3
+     7.8
     ],
     [
      "presilha_cabo",
@@ -111,27 +111,23 @@
    "braco": [
     [
      "upper_arm",
-     106.6
+     76.9
     ],
     [
      "upper_cover",
-     9.1
+     6.0
     ],
     [
      "upper_armor_L",
-     3.6
+     3.0
     ],
     [
      "upper_armor_R",
-     3.6
-    ],
-    [
-     "upper_friso",
-     0.7
+     3.0
     ],
     [
      "servo_cap",
-     11.3
+     7.8
     ],
     [
      "presilha_cabo",
@@ -143,11 +139,11 @@
     ],
     [
      "anel_junta",
-     3.5
+     3.2
     ],
     [
      "anel_junta",
-     3.5
+     3.2
     ],
     [
      "sts3215",
@@ -161,27 +157,23 @@
    "ante": [
     [
      "forearm",
-     86.7
+     62.7
     ],
     [
      "fore_cover",
-     8.3
+     5.3
     ],
     [
      "fore_armor_L",
-     5.1
+     4.0
     ],
     [
      "fore_armor_R",
-     5.1
-    ],
-    [
-     "fore_friso",
-     1.0
+     4.0
     ],
     [
      "servo_cap",
-     11.3
+     7.8
     ],
     [
      "presilha_cabo",
@@ -193,11 +185,11 @@
     ],
     [
      "anel_junta",
-     3.5
+     3.2
     ],
     [
      "anel_junta",
-     3.5
+     3.2
     ],
     [
      "sts3215",
@@ -211,31 +203,31 @@
    "mao": [
     [
      "garra_base",
-     68.2
+     55.4
     ],
     [
      "anel_junta",
-     3.5
+     3.2
     ],
     [
      "anel_junta",
-     3.5
+     3.2
     ],
     [
      "carcaca",
-     22.8
+     13.3
     ],
     [
      "disco_espiral",
-     13.1
+     8.2
     ],
     [
      "placa_guia",
-     20.0
+     10.5
     ],
     [
      "mordente_1",
-     2.5
+     2.2
     ],
     [
      "ponta_TPU_1",
@@ -243,7 +235,7 @@
     ],
     [
      "mordente_2",
-     2.5
+     2.2
     ],
     [
      "ponta_TPU_2",
@@ -251,7 +243,7 @@
     ],
     [
      "mordente_3",
-     2.5
+     2.2
     ],
     [
      "ponta_TPU_3",
@@ -273,24 +265,24 @@
   },
   "alcance_ate_o_objeto_mm": 434,
   "esticado_0g": [
-   15.1,
-   6.3,
-   1.2
-  ],
-  "esticado_50g": [
-   17.2,
-   7.7,
-   1.8
+   12.5,
+   5.2,
+   1.0
   ],
   "esticado_100g": [
-   19.4,
-   9.1,
-   2.4
+   16.8,
+   7.9,
+   2.2
   ],
   "esticado_150g": [
-   21.6,
-   10.4,
-   3.1
+   19.0,
+   9.3,
+   2.8
+  ],
+  "esticado_200g": [
+   21.1,
+   10.7,
+   3.4
   ],
   "mesa": [
    {
@@ -302,12 +294,12 @@
     ],
     "dentro_dos_limites": false,
     "vazio": [
-     5.8,
-     2.0,
+     4.8,
+     1.7,
      0.0
     ],
-    "com_150g": [
-     7.7,
+    "com_200g": [
+     7.4,
      2.9,
      0.0
     ]
@@ -321,12 +313,12 @@
     ],
     "dentro_dos_limites": false,
     "vazio": [
-     6.7,
-     2.4,
+     5.5,
+     2.0,
      0.0
     ],
-    "com_150g": [
-     8.9,
+    "com_200g": [
+     8.5,
      3.4,
      0.0
     ]
@@ -340,12 +332,12 @@
     ],
     "dentro_dos_limites": false,
     "vazio": [
-     7.5,
-     2.7,
+     6.3,
+     2.3,
      0.0
     ],
-    "com_150g": [
-     10.1,
+    "com_200g": [
+     9.6,
      3.9,
      0.0
     ]
@@ -359,12 +351,12 @@
     ],
     "dentro_dos_limites": false,
     "vazio": [
-     8.4,
-     3.1,
+     7.0,
+     2.6,
      0.0
     ],
-    "com_150g": [
-     11.3,
+    "com_200g": [
+     10.8,
      4.4,
      0.0
     ]
@@ -378,13 +370,13 @@
     ],
     "dentro_dos_limites": true,
     "vazio": [
-     9.3,
-     3.4,
+     7.7,
+     2.8,
      0.0
     ],
-    "com_150g": [
-     12.4,
-     4.9,
+    "com_200g": [
+     11.9,
+     4.8,
      0.0
     ]
    },
@@ -397,13 +389,13 @@
     ],
     "dentro_dos_limites": true,
     "vazio": [
-     10.2,
-     3.8,
+     8.5,
+     3.1,
      0.0
     ],
-    "com_150g": [
-     13.6,
-     5.4,
+    "com_200g": [
+     13.0,
+     5.3,
      0.0
     ]
    },
@@ -416,13 +408,13 @@
     ],
     "dentro_dos_limites": true,
     "vazio": [
-     11.1,
-     4.1,
+     9.2,
+     3.4,
      0.0
     ],
-    "com_150g": [
-     14.8,
-     5.9,
+    "com_200g": [
+     14.2,
+     5.8,
      0.0
     ]
    },
@@ -435,13 +427,13 @@
     ],
     "dentro_dos_limites": true,
     "vazio": [
-     12.0,
-     4.4,
+     10.0,
+     3.7,
      0.0
     ],
-    "com_150g": [
-     16.0,
-     6.4,
+    "com_200g": [
+     15.3,
+     6.3,
      0.0
     ]
    },
@@ -454,13 +446,13 @@
     ],
     "dentro_dos_limites": true,
     "vazio": [
-     12.9,
-     4.8,
+     10.7,
+     4.0,
      0.0
     ],
-    "com_150g": [
-     17.2,
-     6.9,
+    "com_200g": [
+     16.5,
+     6.8,
      0.0
     ]
    },
@@ -473,44 +465,44 @@
     ],
     "dentro_dos_limites": true,
     "vazio": [
-     13.8,
-     5.1,
+     11.4,
+     4.2,
      0.0
     ],
-    "com_150g": [
-     18.4,
-     7.3,
+    "com_200g": [
+     17.6,
+     7.2,
      0.0
     ]
    }
   ],
   "pior_0g": {
-   "ombro_total": 15.1,
-   "por_servo_50_50": 7.5,
-   "por_servo_70_30": 10.5,
-   "cotovelo": 6.3,
-   "punho": 1.2
-  },
-  "pior_50g": {
-   "ombro_total": 17.2,
-   "por_servo_50_50": 8.6,
-   "por_servo_70_30": 12.0,
-   "cotovelo": 7.7,
-   "punho": 1.8
+   "ombro_total": 12.5,
+   "por_servo_50_50": 6.2,
+   "por_servo_70_30": 8.7,
+   "cotovelo": 5.2,
+   "punho": 1.0
   },
   "pior_100g": {
-   "ombro_total": 19.4,
-   "por_servo_50_50": 9.7,
-   "por_servo_70_30": 13.6,
-   "cotovelo": 9.0,
-   "punho": 2.4
+   "ombro_total": 16.8,
+   "por_servo_50_50": 8.4,
+   "por_servo_70_30": 11.7,
+   "cotovelo": 7.9,
+   "punho": 2.2
   },
   "pior_150g": {
-   "ombro_total": 21.5,
-   "por_servo_50_50": 10.8,
-   "por_servo_70_30": 15.1,
-   "cotovelo": 10.4,
-   "punho": 3.1
+   "ombro_total": 18.9,
+   "por_servo_50_50": 9.5,
+   "por_servo_70_30": 13.3,
+   "cotovelo": 9.3,
+   "punho": 2.8
+  },
+  "pior_200g": {
+   "ombro_total": 21.1,
+   "por_servo_50_50": 10.5,
+   "por_servo_70_30": 14.8,
+   "cotovelo": 10.6,
+   "punho": 3.4
   }
  },
  "dentro_dos_limites": {
@@ -519,7 +511,7 @@
   "por_tipo": {
    "garra_x_braco": 0,
    "torre": 3,
-   "base": 126,
+   "base": 125,
    "mesa": 178
   }
  },
@@ -610,24 +602,24 @@
   },
   "upper_arm": {
    "p01": 3.0,
-   "min": 1.54,
+   "min": 1.5,
    "onde": [
-    6.9,
-    42.8,
-    -7.5
+    6.3,
+    -42.9,
+    6.0
    ],
-   "frac_menor_3_2": 0.013,
+   "frac_menor_3_2": 0.014,
    "frac_menor_1_2": 0.0
   },
   "forearm": {
-   "p01": 2.02,
-   "min": 1.34,
+   "p01": 3.0,
+   "min": 1.5,
    "onde": [
-    103.0,
-    18.2,
-    -5.2
+    -7.1,
+    22.3,
+    7.3
    ],
-   "frac_menor_3_2": 0.019,
+   "frac_menor_3_2": 0.016,
    "frac_menor_1_2": 0.0
   },
   "anel_junta": {
@@ -653,36 +645,47 @@
    "frac_menor_1_2": 0.0
   },
   "garra_base": {
-   "p01": 3.2,
+   "p01": 3.02,
    "min": 1.5,
    "onde": [
-    21.3,
-    -6.2,
-    -66.8
+    22.4,
+    -7.1,
+    -80.2
    ],
-   "frac_menor_3_2": 0.008,
+   "frac_menor_3_2": 0.011,
    "frac_menor_1_2": 0.0
   },
   "carcaca": {
-   "p01": 3.19,
+   "p01": 3.18,
    "min": 2.5,
    "onde": [
-    -0.6,
-    -37.5,
+    -0.9,
+    -38.9,
     2.5
    ],
-   "frac_menor_3_2": 0.007,
+   "frac_menor_3_2": 0.01,
    "frac_menor_1_2": 0.0
   },
   "disco_espiral": {
-   "p01": 3.6,
+   "p01": 3.19,
    "min": 1.3,
    "onde": [
-    8.2,
-    5.8,
-    3.1
+    5.0,
+    -7.1,
+    2.0
    ],
-   "frac_menor_3_2": 0.009,
+   "frac_menor_3_2": 0.01,
+   "frac_menor_1_2": 0.0
+  },
+  "placa_guia": {
+   "p01": 3.57,
+   "min": 3.45,
+   "onde": [
+    27.6,
+    -21.5,
+    11.5
+   ],
+   "frac_menor_3_2": 0.0,
    "frac_menor_1_2": 0.0
   },
   "teste_garfo": {
@@ -711,56 +714,34 @@
    "p01": 3.0,
    "min": 3.0,
    "onde": [
-    90.4,
-    -9.7,
+    76.4,
+    -15.2,
     -17.0
    ],
-   "frac_menor_3_2": 0.869,
+   "frac_menor_3_2": 0.862,
    "frac_menor_1_2": 0.0
-  },
-  "upper_friso": {
-   "p01": 1.1,
-   "min": 1.1,
-   "onde": [
-    82.2,
-    -0.2,
-    16.9
-   ],
-   "frac_menor_3_2": 0.836,
-   "frac_menor_1_2": 0.135
   },
   "upper_armor": {
    "p01": 2.32,
    "min": 2.32,
    "onde": [
-    112.6,
+    112.9,
     20.9,
-    11.8
+    11.7
    ],
-   "frac_menor_3_2": 0.86,
+   "frac_menor_3_2": 0.838,
    "frac_menor_1_2": 0.0
   },
   "fore_cover": {
    "p01": 3.0,
    "min": 3.0,
    "onde": [
-    92.1,
-    -2.4,
+    75.8,
+    0.5,
     -20.0
    ],
-   "frac_menor_3_2": 0.898,
+   "frac_menor_3_2": 0.87,
    "frac_menor_1_2": 0.0
-  },
-  "fore_friso": {
-   "p01": 1.1,
-   "min": 1.1,
-   "onde": [
-    83.7,
-    -3.1,
-    16.9
-   ],
-   "frac_menor_3_2": 0.834,
-   "frac_menor_1_2": 0.1585
   },
   "fore_armor": {
    "p01": 2.32,
@@ -770,7 +751,7 @@
     20.9,
     11.8
    ],
-   "frac_menor_3_2": 0.909,
+   "frac_menor_3_2": 0.842,
    "frac_menor_1_2": 0.0
   }
  },
@@ -884,9 +865,9 @@
      96.5,
      48.0
     ],
-    "cm3": 123.0,
+    "cm3": 83.6,
     "area_mesa_cm2": 0.3,
-    "balanco_cm2": 63.6
+    "balanco_cm2": 56.3
    },
    {
     "arquivo": "02_braco/forearm.stl",
@@ -898,9 +879,9 @@
      55.0,
      48.0
     ],
-    "cm3": 95.2,
+    "cm3": 62.5,
     "area_mesa_cm2": 0.3,
-    "balanco_cm2": 57.5
+    "balanco_cm2": 47.4
    },
    {
     "arquivo": "02_braco/servo_cap_x4.stl",
@@ -926,8 +907,8 @@
      32.5,
      3.0
     ],
-    "cm3": 7.2,
-    "area_mesa_cm2": 22.4,
+    "cm3": 6.7,
+    "area_mesa_cm2": 21.0,
     "balanco_cm2": 0.0
    },
    {
@@ -940,8 +921,8 @@
      32.5,
      3.0
     ],
-    "cm3": 6.5,
-    "area_mesa_cm2": 20.4,
+    "cm3": 6.1,
+    "area_mesa_cm2": 19.1,
     "balanco_cm2": 0.0
    },
    {
@@ -954,8 +935,8 @@
      27.5,
      9.3
     ],
-    "cm3": 2.8,
-    "area_mesa_cm2": 9.0,
+    "cm3": 2.7,
+    "area_mesa_cm2": 8.5,
     "balanco_cm2": 0.0
    },
    {
@@ -968,8 +949,8 @@
      27.5,
      9.3
     ],
-    "cm3": 2.8,
-    "area_mesa_cm2": 9.0,
+    "cm3": 2.7,
+    "area_mesa_cm2": 8.5,
     "balanco_cm2": 0.0
    },
    {
@@ -982,8 +963,8 @@
      27.5,
      9.3
     ],
-    "cm3": 4.0,
-    "area_mesa_cm2": 12.7,
+    "cm3": 3.6,
+    "area_mesa_cm2": 10.7,
     "balanco_cm2": 0.0
    },
    {
@@ -996,36 +977,8 @@
      27.5,
      9.3
     ],
-    "cm3": 4.0,
-    "area_mesa_cm2": 12.7,
-    "balanco_cm2": 0.0
-   },
-   {
-    "arquivo": "02_braco/upper_friso.stl",
-    "qtd": 1,
-    "cor": "laranja",
-    "suporte": false,
-    "medidas": [
-     38.5,
-     9.5,
-     1.8
-    ],
-    "cm3": 0.5,
-    "area_mesa_cm2": 3.2,
-    "balanco_cm2": 0.0
-   },
-   {
-    "arquivo": "02_braco/fore_friso.stl",
-    "qtd": 1,
-    "cor": "laranja",
-    "suporte": false,
-    "medidas": [
-     55.5,
-     9.5,
-     1.8
-    ],
-    "cm3": 0.8,
-    "area_mesa_cm2": 4.8,
+    "cm3": 3.6,
+    "area_mesa_cm2": 10.7,
     "balanco_cm2": 0.0
    },
    {
@@ -1052,9 +1005,9 @@
      48.0,
      96.9
     ],
-    "cm3": 75.0,
-    "area_mesa_cm2": 11.0,
-    "balanco_cm2": 23.0
+    "cm3": 58.0,
+    "area_mesa_cm2": 10.5,
+    "balanco_cm2": 29.5
    },
    {
     "arquivo": "03_garra/carcaca.stl",
@@ -1066,8 +1019,8 @@
      78.0,
      9.0
     ],
-    "cm3": 19.1,
-    "area_mesa_cm2": 42.1,
+    "cm3": 14.1,
+    "area_mesa_cm2": 26.3,
     "balanco_cm2": 0.0
    },
    {
@@ -1080,9 +1033,23 @@
      62.0,
      5.6
     ],
-    "cm3": 10.3,
-    "area_mesa_cm2": 24.2,
+    "cm3": 8.0,
+    "area_mesa_cm2": 18.4,
     "balanco_cm2": 1.0
+   },
+   {
+    "arquivo": "03_garra/placa_guia.stl",
+    "qtd": 1,
+    "cor": "preto",
+    "suporte": false,
+    "medidas": [
+     75.9,
+     78.0,
+     6.0
+    ],
+    "cm3": 10.6,
+    "area_mesa_cm2": 17.7,
+    "balanco_cm2": 0.0
    },
    {
     "arquivo": "04_cabos/presilha_cabo_x7.stl",
@@ -1131,7 +1098,7 @@
    "+": 115.0,
    "bate_-": [
     -27.5,
-    78.7
+    110.7
    ],
    "-": -25.0
   },
@@ -1150,12 +1117,12 @@
   "punho": {
    "bate_+": [
     117.5,
-    53.9
+    53.1
    ],
    "+": 115.0,
    "bate_-": [
     -117.5,
-    70.5
+    36.8
    ],
    "-": -115.0
   },
@@ -1236,7 +1203,7 @@
     96.5,
     48.0
    ],
-   "cm3": 123.0,
+   "cm3": 83.6,
    "cabe_220": true
   },
   "forearm": {
@@ -1247,7 +1214,7 @@
     55.0,
     48.0
    ],
-   "cm3": 95.2,
+   "cm3": 62.5,
    "cabe_220": true
   },
   "anel_junta": {
@@ -1280,7 +1247,7 @@
     48.0,
     96.9
    ],
-   "cm3": 75.0,
+   "cm3": 58.0,
    "cabe_220": true
   },
   "carcaca": {
@@ -1291,7 +1258,7 @@
     78.0,
     9.0
    ],
-   "cm3": 19.1,
+   "cm3": 14.1,
    "cabe_220": true
   },
   "disco_espiral": {
@@ -1302,7 +1269,18 @@
     62.0,
     5.6
    ],
-   "cm3": 10.3,
+   "cm3": 8.0,
+   "cabe_220": true
+  },
+  "placa_guia": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    75.9,
+    78.0,
+    6.0
+   ],
+   "cm3": 10.6,
    "cabe_220": true
   },
   "teste_garfo": {
@@ -1335,18 +1313,7 @@
     32.5,
     3.0
    ],
-   "cm3": 7.2,
-   "cabe_220": true
-  },
-  "upper_friso": {
-   "estanque": true,
-   "corpos": 1,
-   "medidas": [
-    38.5,
-    9.5,
-    1.8
-   ],
-   "cm3": 0.5,
+   "cm3": 6.7,
    "cabe_220": true
   },
   "upper_armor": {
@@ -1357,7 +1324,7 @@
     9.3,
     27.5
    ],
-   "cm3": 2.8,
+   "cm3": 2.7,
    "cabe_220": true
   },
   "fore_cover": {
@@ -1368,18 +1335,7 @@
     32.5,
     3.0
    ],
-   "cm3": 6.5,
-   "cabe_220": true
-  },
-  "fore_friso": {
-   "estanque": true,
-   "corpos": 1,
-   "medidas": [
-    55.5,
-    9.5,
-    1.8
-   ],
-   "cm3": 0.8,
+   "cm3": 6.1,
    "cabe_220": true
   },
   "fore_armor": {
@@ -1390,7 +1346,7 @@
     9.3,
     27.5
    ],
-   "cm3": 4.0,
+   "cm3": 3.6,
    "cabe_220": true
   }
  },
@@ -1685,7 +1641,7 @@
    "peca": "upper_arm",
    "furo": "tampa do servo (16,0)",
    "parede": 2.68,
-   "fundo": 20.6
+   "fundo": 8.4
   },
   {
    "peca": "upper_arm",
@@ -1697,13 +1653,13 @@
    "peca": "upper_arm",
    "furo": "tampa do servo (-41,-12)",
    "parede": 3.18,
-   "fundo": 20.6
+   "fundo": 3.2
   },
   {
    "peca": "forearm",
    "furo": "tampa do servo (16,0)",
    "parede": 2.68,
-   "fundo": 20.6
+   "fundo": 8.4
   },
   {
    "peca": "forearm",
@@ -1715,7 +1671,7 @@
    "peca": "forearm",
    "furo": "tampa do servo (-41,-12)",
    "parede": 3.18,
-   "fundo": 20.6
+   "fundo": 3.2
   },
   {
    "peca": "turret",
@@ -1756,26 +1712,26 @@
   {
    "peca": "upper_arm",
    "furo": "tampa de baixo",
-   "parede": 2.88,
-   "fundo": 5.5
+   "parede": 3.18,
+   "fundo": 3.2
   },
   {
    "peca": "upper_arm",
    "furo": "tampa de baixo",
    "parede": 3.18,
-   "fundo": 23.1
-  },
-  {
-   "peca": "forearm",
-   "furo": "tampa de baixo",
-   "parede": 2.88,
-   "fundo": 5.5
+   "fundo": 3.2
   },
   {
    "peca": "forearm",
    "furo": "tampa de baixo",
    "parede": 3.18,
-   "fundo": 23.1
+   "fundo": 3.2
+  },
+  {
+   "peca": "forearm",
+   "furo": "tampa de baixo",
+   "parede": 3.18,
+   "fundo": 3.2
   },
   {
    "peca": "turret",
@@ -1787,24 +1743,24 @@
    "peca": "garra_base",
    "furo": "flange (41,9)",
    "parede": 3.21,
-   "fundo": 32.6
+   "fundo": 19.3
   },
   {
    "peca": "garra_base",
    "furo": "flange (41,-9)",
    "parede": 3.21,
-   "fundo": 32.6
+   "fundo": 3.2
   },
   {
    "peca": "garra_base",
    "furo": "flange (-39,0)",
    "parede": 4.38,
-   "fundo": 7.6
+   "fundo": 2.5
   },
   {
    "peca": "garra_base",
    "furo": "presilha",
-   "parede": 9.3,
+   "parede": 3.28,
    "fundo": 4.3
   },
   {

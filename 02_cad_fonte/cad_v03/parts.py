@@ -18,6 +18,34 @@ def pol(r, a, x=0.0, y=0.0):
     return x + r * np.cos(np.radians(a)), y + r * np.sin(np.radians(a))
 
 
+def _janela(regiao, tira, folga, raio=1.6):
+    """Alivio 2D: 'regiao' menos 'tira' engordada de 'folga', com cantos arredondados."""
+    J = mf.JoinType.Round
+    k = regiao - tira.offset(folga, J, 2.0, 48)
+    return k.offset(-raio, J, 2.0, 48).offset(raio, J, 2.0, 48)
+
+
+def _circ(raio, x=0, y=0):
+    return mf.CrossSection.circle(raio, 96).translate((x, y))
+
+
+def _tri(x0, x1, z0, z1, n, nerva=3.4):
+    """n triangulos alternados (trelica) entre x0 e x1; as nervuras em diagonal tem 'nerva' mm na perpendicular."""
+    h = z1 - z0
+    k = nerva * .6                               # recuo horizontal de cada lado: resolve p e k juntos
+    for _ in range(30):
+        p = (x1 - x0 + 2 * k) / (n + 1)          # meio passo da trelica
+        k = nerva * np.hypot(p, h) / h / 2
+    f = (p - k - .6) / p                         # altura em que a ponta fica com 1,2 mm
+    out = []
+    for i in range(n):
+        a = x0 - k + i * p
+        m = a + p
+        z, t = (z0, z1) if i % 2 == 0 else (z1, z0)
+        out.append([(a + k, z), (a + 2 * p - k, z), (m + .6, z + (t - z) * f), (m - .6, z + (t - z) * f)])
+    return out
+
+
 # ============================================================ servo (referencia, nao imprime)
 def servo(lado_motor=-1, horn_m=True, horn_l=True, plugue=True):
     s = -lado_motor     # +1: conectores em +Y
@@ -45,9 +73,20 @@ def _ponta():
     return uniao(cy(FRONT_R, -80, 80), bx(-200, 0, -80, 80, -80, 80))
 
 
-def bolso():
+def bolso(leve=False):
+    """leve: piso vazado e paredes de ponta afinadas longe dos insertos. O encaixe do servo e o mesmo."""
     b = bx(PX0, PX1, -PKY, PKY, -PZ, PKZ, 1.0) ^ _ponta()
     b = b - bx(PKX0, PKX1, -PKY - 1, PKY + 1, -PKZ, PKZ + 1)
+    if leve:
+        zi = PKZ - 9 - WALL                                                   # 3,2 mm abaixo do inserto
+        x = PKX1 + WALL
+        b = b - hull(bx(x, x + 30, -30, 30, -PZ - 1, zi - 7.2), bx(x + 7.2, x + 30, -30, 30, -PZ - 1, zi))   # queixo a 45 graus
+        for q in (1, -1):                                                      # frente: nervura central com o inserto
+            b = b - bx(x, x + 30, min(q * 5.4, q * 30), max(q * 5.4, q * 30), -PZ - 1, PKZ + 1)
+        b = b - bx(PX0 - 1, PKX0 - WALL, -6.4, 6.4, -PZ + INSERT_H + WALL, PKZ + 1)      # miolo entre os 2 insertos de tras
+        for i in range(3):                                                     # piso: 3 janelas em diagonal
+            x = -29.7 + i * 11.5
+            b = b - pz([(x, -11), (x + 7.8, -11), (x + 12.8, 0), (x + 7.8, 11), (x, 11), (x + 5, 0)], -PZ - 1, -PKZ + 1)
     b = uniao(b, _frisos(-PKZ - .5, -PKZ + RID_H))
     return corta(b, [cz(INSERT_M3 / 2, PKZ - 9, PKZ + 1, x, y) for x, y in ((XF, 0), (XB, 12), (XB, -12))])
 
@@ -69,7 +108,7 @@ def servo_cap():
 
 
 # ============================================================ garfo
-def garfo(y_in, faces):
+def garfo(y_in, faces, leve=True):
     """faces: {+1: face do horn em +Y, -1: idem em -Y}."""
     add, cut = [], []
     yo = y_in + CLV_T
@@ -90,6 +129,9 @@ def garfo(y_in, faces):
             cut.append(cy(SCREW_M3 / 2, l2, h2, x, z))
         l2, h2 = sorted((s * (yh - 1), s * (yo + 1)))
         cut.append(cy(HORN_CTR / 2, l2, h2))
+        for k in range(8 if leve else 0):                                      # alivio escondido pelo anel laranja
+            x, z = pol(17.0, 45 * k)
+            cut.append(cy(3.5, l2, h2, x, z))
         # sulco que localiza o anel laranja
         l3, h3 = sorted((s * (yo - 1.2), s * (yo + 1)))
         cut.append(cy(19.7, l3, h3) - cy(16.3, l3 - 1, h3 + 1))
@@ -130,32 +172,49 @@ def _placa_lado(x0, x1):
     return [(x0, -10.5), (x1 - 9, -10.5), (x1, -1.5), (x1 - 12, PZ), (x0 + 12, PZ), (x0 + 0, 4)]
 
 
+def _pinos(x0, x1):
+    return x0 + 4.5, x1 - 9.0
+
+
+def _trelica(x0, x1):
+    """Janelas que atravessam a placa laranja e a parede da viga."""
+    a, b = x0 + 10.5, x1 - 15.0
+    return _tri(a, b, -7.0, 7.0, max(3, int(round((b - a) / 10.0)) - 1))
+
+
 def _elo(L, y_in, faces, ini):
     add, cut = garfo(y_in, faces)
     xe = L + PX0 + 1.0
-    add += [px(_secao(), BR1 - 2, xe), bolso().translate((L, 0, 0))]
+    add += [px(_secao(), BR1 - 2, xe), bolso(True).translate((L, 0, 0))]
     corpo = uniao(add)
-    # canal de cabos: aberto por baixo, teto de 4,4 mm (o friso laranja tira 1,2)
-    y, zt, c = PKY - WALL, PZ - 4.4, 4.2
-    canal = px([(-y, -PZ - 1), (y, -PZ - 1), (y, zt - c), (y - c, zt), (-y + c, zt), (-y, zt - c)], BR1 + 9.5, L + PX0 - .3)
-    cut.append(canal)
+    # canal de cabos: aberto por baixo, teto de 3,2 mm
+    y, zt, c = PKY - WALL, PZ - WALL, CH_TOP - 1.8
+    canal = px([(-y, -PZ - 1), (y, -PZ - 1), (y, zt - c), (y - c, zt), (-y + c, zt), (-y, zt - c)], BR1 - 2.5, L + PX0 - .3)
+    xi = BR1 + 4.5                                                            # torre do inserto da tampa de baixo
+    cut.append(canal - bx(BR1 - 4, xi + INSERT_M3 / 2 + WALL, -5.4, 5.4, -PZ - 2, -PZ + INSERT_H + WALL))
+    for s in (1, -1):                                                         # parede de tras do bolso: so 3,2 mm fora dos insertos
+        cut.append(bx(L + PX0 - 1, L + PKX0 - WALL, min(s * 5.4, s * y), max(s * 5.4, s * y), -PZ - 1, PKZ - 9 - WALL))
+    cut.append(bx(L + PX0 - 1, L + PX0 + 1.2, -6.4, 6.4, -PZ + INSERT_H + WALL, zt - .1))   # abre a pele entre o canal e o miolo do bolso
     cut.append(bx(L + PX0 - .3, L + 60, -40, 40, PKZ, 40))                        # assento da tampa do servo
-    cut.append(bx(BR0 - 1, BR1 + 11, -7, 7, -5, 5))                              # cabo pela ponte
+    cut.append(bx(BR0 + 3.4, BR1 - 2, -y, y, -PZ + WALL, zt - c))             # ponte oca
+    cut.append(bx(BR0 - 1, BR0 + 4, -11, 11, -6, 7, 0))                              # cabo pela ponte
     cut.append(bx(L + PX0 - 1, L + PKX0 + 1, 10.5, PKY + 1, -9.5, .5))           # cabo do servo: lado +Y -> canal
     for x in (BR1 + 4.5, L + XB):
         cut.append(cz(INSERT_M3 / 2, -PZ - 1, -PZ + INSERT_H, x, 0))
     x0, x1 = armor_span(L, ini)
     for s in (1, -1):                                                             # furos cegos que localizam a placa laranja
-        for x in (x0 + 9, x1 - 14):
+        for x in _pinos(x0, x1):
             lo, hi = sorted((s * (PKY - 1.3), s * (PKY + 1)))
             cut.append(cy(2.7, lo, hi, x, -5.0))
-    fx0, fx1 = ini + 2, L + PX0 - 4
-    cut.append(pz(_friso2d(fx0, fx1), PZ - 1.2, PZ + 1))
+        for t in _trelica(x0, x1):
+            cut.append(py(t, min(s * (y - 1), s * 40), max(s * (y - 1), s * 40)))
+    for t in _tri(*_topo(L, ini), -9.0, 9.0, 3 if L > L2 else 4):              # topo em trelica (era o friso laranja)
+        cut.append(pz(t, PZ - 9, PZ + 1))
     return corpo, cut
 
 
-def _friso2d(x0, x1, d=0.0):
-    return [(x0 + d, 0), (x0 + 5 + d * .4, -5 + d), (x1 - 5 - d * .4, -5 + d), (x1 - d, 0), (x1 - 5 - d * .4, 5 - d), (x0 + 5 + d * .4, 5 - d)]
+def _topo(L, ini):
+    return (ini + 2 if L > L2 else BR1 + 6), L + PX0 - 4
 
 
 INI1, INI2 = 69.0, 42.0
@@ -169,6 +228,7 @@ def upper_arm():
         a = hull(bx(30, BR1, min(s * (yo - 6), s * yo), max(s * (yo - 6), s * yo), -13, 13, 1.5),
                  bx(60, 68, min(s * 13, s * (PKY - .2)), max(s * 13, s * (PKY - .2)), -13, 9.5, 1.5))
         esc.append(a)
+        cut.append(bx(BR0 - 1, BR1 + 1, min(s * 23.5, s * 38.5), max(s * 23.5, s * 38.5), -13.6, 13.6, 2.0))     # ponte vazada
     corpo = uniao(corpo, esc)
     return corta(corpo, cut)
 
@@ -176,14 +236,6 @@ def upper_arm():
 def forearm():
     corpo, cut = _elo(L2, CLV_IN, {1: HL, -1: HM}, INI2)
     return corta(corpo, cut)
-
-
-def friso(L, ini):
-    x0, x1 = ini + 2, L + PX0 - 4
-    p = pz(_friso2d(x0, x1, .25), PZ - 1.2, PZ + .6)
-    f = [pz([(x, -6), (x + 1.4, -6), (x + 5.4, 0), (x + 1.4, 6), (x, 6), (x + 4, 0)], PZ - .1, PZ + 2)
-         for x in np.arange(x0 + 7, x1 - 12, 6.0)]
-    return corta(p, f)
 
 
 def armor(L, ini):
@@ -195,12 +247,8 @@ def armor(L, ini):
     p = casca ^ fora
     # frente: o topo da placa sobre o bolso so vai ate a tampa do servo
     p = p - bx(L + PX0 - .5, L + 40, 0, 40, PKZ - 1.0, 40)
-    p = uniao(p, [cy(2.4, PKY - 1.1, PKY + .5, x, -5.0) for x in (x0 + 9, x1 - 14)])
-    f = []
-    for i in range(3):      # rasgos diagonais: o preto da viga aparece
-        x = (x0 + x1) / 2 - 13 + i * 9
-        f.append(py([(x, -6), (x + 4, -6), (x + 10, 6), (x + 6, 6)], PKY - .5, 40))
-    return corta(p, f)
+    p = uniao(p, [cy(2.4, PKY - 1.1, PKY + .5, x, -5.0) for x in _pinos(x0, x1)])
+    return corta(p, [py(t, PKY - .5, 40) for t in _trelica(x0, x1)])
 
 
 def belly_cover(L):
@@ -212,10 +260,10 @@ def belly_cover(L):
     for a, b in ((xa, xa + NOTCH_L), (xb - NOTCH_L, xb)):
         c.append(bx(a, b, CABO_Y0 - .5, PKY + 1, z - 9, z + 9))
     n0, n1 = xa + NOTCH_L + 4, xb - NOTCH_L - 4
-    n = int((n1 - n0 - 6) // 8)
+    n = int((n1 - n0 - 6) // 8.6)
     for i in range(n):
-        x = n0 + (n1 - n0 - 6 - 8 * (n - 1)) / 2 + i * 8
-        c.append(pz([(x, -8), (x + 3.2, -8), (x + 9.2 - 3, 8), (x + 3, 8)], z - 9, z + 9))
+        x = n0 + (n1 - n0 - 8 - 8.6 * (n - 1)) / 2 + i * 8.6
+        c.append(pz([(x, -11.5), (x + 5.0, -11.5), (x + 8.0, 11.5), (x + 3.0, 11.5)], z - 9, z + 9))
     return corta(p, c)
 
 
@@ -442,14 +490,21 @@ def garra_base():
     s = corta(s, cut)
     zc = G_SVZ
     s = uniao(s, bx(31.0, cx1 + 1, -yw - 1, yw + 1, zf - 1, zc - 16.0), bx(cx0 - 1, -4.6, -yw - 1, yw + 1, zf - 1, zc - 14.5))
-    c2 = [bx(9.4, 19.0, -30, CON_Z + 1.2, zf - 6.6, zf + 1)]                # plugues: poco e saida para -Y (barriga)
+    c2 = [bx(9.4, 22.5, -30, CON_Z + 1.2, zf - 6.6, zf + 1)]                # plugues: poco e saida para -Y (barriga)
     c2 += [cz(INSERT_M3 / 2, -INSERT_H, 1, x, y) for x, y in FL]
     c2.append(cx(INSERT_M3 / 2, bx1 - INSERT_H, bx1 + 1, -3.0, -20.0))      # presilha do cabo
-    # venezianas nas laterais da caixa
-    for i in range(3):
-        x = 4.0 + i * 8
-        for sy in (1, -1):
-            c2.append(py([(x, -26), (x + 3.2, -26), (x + 9.2, -9), (x + 6, -9)], min(sy * 10, sy * 30), max(sy * 10, sy * 30)))
+    for sy in (1, -1):                                                        # laterais da caixa em trelica
+        for t in _tri(-7.0, 32.0, -31.0, -11.5, 4):
+            c2.append(py(t, min(sy * 10, sy * 30), max(sy * 10, sy * 30)))
+    c2.append(bx(cx1 + WALL, 60, -30, 30, zf - 20, -25.8))                    # parede da presilha: fina abaixo dela
+    c2.append(py([(-39.5, -9.0), (bx0 - 3.6, -9.0 ), (bx0 - 3.6, -24.0)], -10, 10))      # mao-francesa vazada
+    zp = zf - WALL - .2                                                       # ponte: caixas abertas para o lado do punho
+    for xa, xb in ((-21.5, -11.3), (-7.9, 5.9)):
+        for ya, yb in ((-PZ + 3.4, -1.7), (1.7, PZ - 3.4)):
+            c2.append(bx(xa, xb, ya, yb, zf - G_PONTE - 1, zp))
+            if xa > -10: c2.append(bx(-3.9, xb, ya, yb, zp - 1, zf + 1))      # e o piso da caixa, onde o servo nao apoia
+    c2.append(bx(cx1 + WALL, 60, -30, -8.4, -26, -INSERT_H - WALL))           # alivios em volta dos insertos da flange
+    c2.append(bx(cx1 + WALL, 60, -3.5, 3.5, -14.6, 1))
     return corta(s, c2)
 
 
@@ -464,7 +519,25 @@ def carcaca():
         web = hull(cz(5.5, 0, 9, x, y), *[cz(.6, 0, 9, *pol(33.9, a + d)) for d in (-24, 24)])
         saia.append(corta(web, cz(32.5, -1, 20), cz(INSERT_M3 / 2, 2.5, 10, x, y)))
     s = uniao(s, saia)
-    return corta(s, [cz(SCREW_M3 / 2, -1, 5, x, y) for x, y in FL[:2]])
+    raios = mf.CrossSection([[(-1.8, 0), (1.8, 0), (1.8, 60), (-1.8, 60)]])
+    tira = uniao2d([raios.rotate(60 * k) for k in range(6)])
+    jan = _janela(_circ(29.0) - _circ(12.0 + WALL + .4), tira, 0.0)           # fundo com 6 raios
+    return corta(s, [cz(SCREW_M3 / 2, -1, 5, x, y) for x, y in FL[:2]], M.extrude(jan, 10).translate((0, 0, -5)))
+
+
+def uniao2d(l):
+    a = l[0]
+    for b in l[1:]: a = a + b
+    return a
+
+
+def placa_guia():
+    """Placa-guia aprovada com 3 janelas entre as guias (folga de 4 mm ate cada guia)."""
+    s = _gstl("placa_guia")
+    solido = s.slice(12.0)
+    guias = _circ(33.0) - solido
+    jan = _janela(_circ(35.0 - 4.0), guias, 4.0)
+    return s - M.extrude(jan, 20).translate((0, 0, 2))
 
 
 def disco_espiral():
@@ -475,13 +548,15 @@ def disco_espiral():
     for k in range(4):
         x, y = pol(HORN_PCD / 2, 35 + 90 * k)
         c += [cz(SCREW_M3 / 2, 0, 9, x, y), cz(HEAD_M3 / 2, 5.5, 9, x, y)]
-    return corta(s, c)
+    rasgos = _circ(30.0) - _gstl("disco_espiral").slice(5.5)
+    jan = _janela(_circ(31.0 - WALL) - _circ(10.4 + WALL), rasgos, WALL)      # alivio entre os rasgos da espiral
+    return corta(s, c, M.extrude(jan, 9))
 
 
 # ============================================================ peca de teste
 def teste_garfo():
     """Teste da junta (imprimir ANTES do braco): um garfo curto para o bolso_teste."""
-    add, cut = garfo(CLV_IN, {1: HL, -1: HM})
+    add, cut = garfo(CLV_IN, {1: HL, -1: HM}, False)
     return corta(uniao(add), cut, bx(BR0 - 1, BR1 + 3, -7, 7, -5, 5))
 
 

@@ -16,7 +16,7 @@
 6. **Servos do ombro:** ligue os cabos primeiro, com os conectores virados para o meio. Depois encaixe os dois e feche as tampas. Centralize os dois (`centro --ids 2 3`) antes de prender o braço.
 7. **Braço, antebraço e garra:** servo no bolso com o cabo ligado, tampa, e só então o garfo da peça seguinte nos horns.
 8. **Cabos:** pelo canal de baixo, tampas de baixo com as presilhas, laço à mostra em cada junta com ~5 cm de folga, sempre do lado +Y. Mova cada junta à mão até o fim dos dois lados.
-9. **Peças laranja** por último, com fita dupla-face: 6 anéis, 4 placas laterais (L e R são espelhadas), 2 frisos, 4 arcos e a placa da frente.
+9. **Peças laranja** por último, com fita dupla-face: 6 anéis, 4 placas laterais (L e R são espelhadas), 4 arcos e a placa da frente.
 
 ## Limites que o software precisa respeitar
 | Junta | Usar | Bate em |

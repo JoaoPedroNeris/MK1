@@ -24,9 +24,9 @@ def malhas():
 
 def P_IMP():
     d = {n: getattr(P, n)() for n in ("base_shell faixa_frente pe_tpu turret arco_torre servo_cap upper_arm forearm anel_junta "
-                                      "presilha_cabo garra_base carcaca disco_espiral teste_garfo teste_bolso").split()}
+                                      "presilha_cabo garra_base carcaca disco_espiral placa_guia teste_garfo teste_bolso").split()}
     for n, L, i in (("upper", L1, P.INI1), ("fore", L2, P.INI2)):
-        d[n + "_cover"] = P.belly_cover(L); d[n + "_friso"] = P.friso(L, i); d[n + "_armor"] = P.armor(L, i)
+        d[n + "_cover"] = P.belly_cover(L); d[n + "_armor"] = P.armor(L, i)
     return d
 
 
@@ -127,7 +127,7 @@ def parafusos():
     p("garfo no horn do motor (ombro)", [P.upper_arm()], (x, SH_OFF + HM + GAP + PISO, z), (0, -1, 0), 8, "horn", 8)
     x, y = P.pol(7, 45)
     p("torre no horn do giro (por cima)", [t], (x, y, -HUB_H + PISO), (0, 0, -1), 8, "horn", 4, 90.0)
-    d, car, gb, pl = P.disco_espiral(), P.carcaca(), P.garra_base(), P._gstl("placa_guia")
+    d, car, gb, pl = P.disco_espiral(), P.carcaca(), P.garra_base(), P.placa_guia()
     x, y = P.pol(7, 35)
     p("disco espiral no horn", [d], (x, y, 5.5), (0, 0, -1), 6, "horn", 4)
     for i, (x, y) in enumerate(P.FL):

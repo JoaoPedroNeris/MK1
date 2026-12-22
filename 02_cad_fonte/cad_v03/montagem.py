@@ -71,7 +71,6 @@ def itens(hardware=True):
         add(cob, P.belly_cover(L), g, PRETO)
         add(arm + "_L", P.armor(L, ini), g, LARANJA)
         add(arm + "_R", P.armor(L, ini), g, LARANJA, MY)
-        add("upper_friso" if g == "braco" else "fore_friso", P.friso(L, ini), g, LARANJA)
         add("servo_cap", P.servo_cap(), g, PRETO, T(L))
         for x in (BR1 + 4.5, L + XB):
             add("presilha_cabo", P.presilha_cabo(), g, PRETO, T(x, 0, -PZ - 3) @ R("y", 180))
@@ -81,7 +80,7 @@ def itens(hardware=True):
     anel("mao", CLV_IN + CLV_T)
     add("carcaca", P.carcaca(), "mao", PRETO, G2P)
     add("disco_espiral", P.disco_espiral(), "mao", LARANJA, G2P)
-    add("placa_guia", P._gstl("placa_guia"), "mao", PRETO, G2P)
+    add("placa_guia", P.placa_guia(), "mao", PRETO, G2P)
     for i in (1, 2, 3):
         add("mordente_%d" % i, P._gstl("mordente_%d" % i), "mao", LARANJA, G2P)
         add("ponta_TPU_%d" % i, P._gstl("ponta_TPU_%d" % i), "mao", TPU, G2P)

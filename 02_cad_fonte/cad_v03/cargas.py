@@ -1,4 +1,5 @@
 """Massas, torques e carga util do MK I v0.3. Uso: python cargas.py [saida.json]"""
+import os
 import sys, json
 import numpy as np
 import montagem as A
@@ -10,12 +11,16 @@ NOM, PICO = 10.0, 30.0            # kg.cm, ficha C018
 XP = G_EIXO + 50.7                # centro do objeto entre as pontas, a partir do eixo do punho
 
 
-def massa(n, s, mat="PETG"):
-    """4 perimetros (1,6 mm) macicos + 30% de preenchimento por dentro; pecas finas saem macicas."""
-    t = tm(s); V, S = t.volume, t.area
-    casca = min(V, S * 1.4)
-    fill = 1.0 if n.startswith("mordente") else .30
-    return RHO[mat] * (casca + fill * (V - casca)) / 1000, t.center_mass
+GRAMAS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gramas_3p15.json")))
+
+
+def massa(n, s, mat="PLA"):
+    """Gramas do PrusaSlicer (PLA, 3 perimetros, 15% giroide, sem suporte). O que nao esta na lista e
+    estimado por casca de 1,1 mm + 15%. Mudou uma peca? Fatie de novo e atualize gramas_3p15.json."""
+    t = tm(s)
+    if n in GRAMAS: return GRAMAS[n], t.center_mass
+    casca = min(t.volume, t.area * 1.1)
+    return RHO[mat] * (casca + .15 * (t.volume - casca)) / 1000, t.center_mass
 
 
 def grupos():
@@ -62,16 +67,16 @@ if __name__ == "__main__":
     g, G = grupos()
     out = dict(massa_g={k: round(v[0]) for k, v in g.items()}, pecas={k: [(n, round(m, 1)) for n, m, _ in l] for k, l in G.items()})
     out["alcance_ate_o_objeto_mm"] = round(L1 + L2 + XP)
-    for w in (0, 50, 100, 150): out["esticado_%dg" % w] = torques(g, 0, 0, 0, w).round(1).tolist()
+    for w in (0, 100, 150, 200): out["esticado_%dg" % w] = torques(g, 0, 0, 0, w).round(1).tolist()
     out["mesa"] = []
     for R in range(140, 421, 20):
         q = ik(R)
         if q is None: continue
         ok = all(A.LIM[k][0] <= v <= A.LIM[k][1] for k, v in zip(("ombro", "cotovelo", "punho"), q))
-        t0, t1 = abs(torques(g, *q)), abs(torques(g, *q, 150))
-        out["mesa"].append(dict(R=R, juntas=[round(v) for v in q], dentro_dos_limites=ok, vazio=t0.round(1).tolist(), com_150g=t1.round(1).tolist()))
+        t0, t1 = abs(torques(g, *q)), abs(torques(g, *q, 200))
+        out["mesa"].append(dict(R=R, juntas=[round(v) for v in q], dentro_dos_limites=ok, vazio=t0.round(1).tolist(), com_200g=t1.round(1).tolist()))
     # pior caso na grade, com o ombro dividido 50/50 e 70/30
-    for w in (0, 50, 100, 150):
+    for w in (0, 100, 150, 200):
         T = np.array([abs(torques(g, o, c, p, w)) for o in range(-20, 111, 10) for c in range(-100, 111, 10) for p in range(-110, 111, 20)]).max(0)
         out["pior_%dg" % w] = dict(ombro_total=round(T[0], 1), por_servo_50_50=round(T[0] / 2, 1), por_servo_70_30=round(.7 * T[0], 1), cotovelo=round(T[1], 1), punho=round(T[2], 1))
     for k, v in out.items(): print(k, v)

@@ -2,6 +2,14 @@
 
 Cada versão fechada vira uma tag no Git (`v0.2c`, `v0.3`, ...). Para baixar exatamente os arquivos de uma versão: aba **Releases/Tags** no GitHub, ou `git checkout v0.2c`.
 
+## v0.3b (22/12/2026)
+- Alívio: braço, antebraço e garra em treliça, garfos, carcaça, placa-guia e disco vazados, bolso do servo mais fino longe dos insertos. O peso que se move caiu de 614 para 526 g (as peças impressas, de 389 para 301 g).
+- Perfil novo: 3 perímetros e 15% (era 4 e 25%).
+- Carga recomendada: 200 g até ~260 mm do centro (era 150), 150 g esticado (era 100).
+- Os 2 frisos laranja do topo saíram (viraram treliça); os STL estão em `99_arquivo/v0.3/`.
+- **Não mudaram:** `teste_bolso`, `teste_garfo`, base, torre, tampas de servo, anéis, presilhas, mordentes, pontas, parafusos e laser. A `placa_guia` antiga, se já impressa, ainda serve.
+- `cargas.py` usa as gramas do fatiador; `rigidez.py` calcula flecha e tensão.
+
 ## v0.3 (22/12/2026)
 - Visual novo: base facetada e inclinada com placa "MK I", tampa e placa pretas, mostrador de giro gravado, anéis laranja nas juntas, escoras no braço, laterais e frisos laranja.
 - Servo com as medidas da ficha oficial do STS3215-C018. Corrige garfos, conectores do ombro, da base e da garra, parafusos do giro e do disco espiral. **Não imprimir mais a v0.2c.** Lista completa em `03_docs/auditoria_v03.md`.

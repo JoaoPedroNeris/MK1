@@ -31,15 +31,14 @@ LISTA = [
     ("02_braco", "upper_armor_R", lambda: MX(P.armor(L1, P.INI1)), (90, 0, 0), 1, "laranja", False),
     ("02_braco", "fore_armor_L", lambda: P.armor(L2, P.INI2), (-90, 0, 0), 1, "laranja", False),
     ("02_braco", "fore_armor_R", lambda: MX(P.armor(L2, P.INI2)), (90, 0, 0), 1, "laranja", False),
-    ("02_braco", "upper_friso", lambda: P.friso(L1, P.INI1), None, 1, "laranja", False),
-    ("02_braco", "fore_friso", lambda: P.friso(L2, P.INI2), None, 1, "laranja", False),
     ("02_braco", "anel_junta", P.anel_junta, (-90, 0, 0), 6, "laranja", False),
     ("03_garra", "garra_base", P.garra_base, VIRA, 1, "preto", True),
     ("03_garra", "carcaca", P.carcaca, None, 1, "preto", False),
     ("03_garra", "disco_espiral", P.disco_espiral, VIRA, 1, "laranja", False),
+    ("03_garra", "placa_guia", P.placa_guia, None, 1, "preto", False),
     ("04_cabos", "presilha_cabo", P.presilha_cabo, (0, 90, 0), 7, "preto", False),
 ] 
-IGUAIS = ["placa_guia"] + ["mordente_%d" % i for i in (1, 2, 3)] + ["ponta_TPU_%d" % i for i in (1, 2, 3)]
+IGUAIS = ["mordente_%d" % i for i in (1, 2, 3)] + ["ponta_TPU_%d" % i for i in (1, 2, 3)]
 
 
 def na_mesa(s, rot):

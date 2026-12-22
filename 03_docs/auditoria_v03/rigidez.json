@@ -1,0 +1,14 @@
+{
+ "upper_arm": {
+  "cubos": 23098,
+  "tensao_max_MPa": 5.76,
+  "flecha_mm": 1.42,
+  "giro_graus": 1.481
+ },
+ "forearm": {
+  "cubos": 17558,
+  "tensao_max_MPa": 2.27,
+  "flecha_mm": 0.53,
+  "giro_graus": 0.564
+ }
+}

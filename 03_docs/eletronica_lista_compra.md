@@ -1,6 +1,6 @@
 # MK I v0.2c: lista de compra da eletrônica (19/11/2026)
 
-O que falta comprar para o braço funcionar, conferido contra o CAD da v0.2c. A auditoria (correntes, fonte, encaixe na base, riscos) está em `eletronica_auditoria.md`. Os parafusos estão em `mapa_parafusos_v02c.md`.
+O que falta comprar para o braço funcionar, conferido contra o CAD da v0.2c. A auditoria (correntes, fonte, encaixe na base, riscos) está em `eletronica_auditoria.md`. Os parafusos estão em `mapa_parafusos_v03.md`.
 
 Preços em dólar, aproximados, pesquisados em 19/11/2026, **sem frete e sem impostos**. A compra é decisão sua.
 
@@ -8,7 +8,7 @@ Preços em dólar, aproximados, pesquisados em 19/11/2026, **sem frete e sem imp
 
 | # | Item | Qtd | Especificação (o que conferir no anúncio) | Por que | Preço aprox. (US$) |
 |---|---|---|---|---|---|
-| 1 | Servo Feetech **STS3215 12 V** | **6** | Versão **12 V, 30 kg·cm** (código C018, C044 ou C047; a Waveshare vende como "ST3215 12V 30kg"). **Não** comprar a C001 (7,4 V, 19 kg·cm): ela entra em proteção acima de 7,4 V. Vem com cabo 5264 de 3 vias de 15 cm, horn e parafusos. | Giro 1, ombro 2, cotovelo 1, punho 1, garra 1 (conferido no CAD: 4 bolsos de servo no braço, 1 berço na base, 1 na `garra_base`). | 26 a 31 cada em revendas (OpenELab, RobotShop). Na loja da Feetech no AliExpress costuma sair mais barato, mas não confirmei o preço de hoje. **6 × ~25 = ~150** |
+| 1 | Servo Feetech **STS3215 12 V** | **6** | Versão **12 V, 30 kg·cm** (código C018, preferido, ou C047; a C044 é 7,4 V, não serve; a Waveshare vende como "ST3215 12V 30kg"). **Não** comprar a C001 (7,4 V, 19 kg·cm): ela entra em proteção acima de 7,4 V. Vem com cabo 5264 de 3 vias de 15 cm, horn e parafusos. | Giro 1, ombro 2, cotovelo 1, punho 1, garra 1 (conferido no CAD: 4 bolsos de servo no braço, 1 berço na base, 1 na `garra_base`). | 26 a 31 cada em revendas (OpenELab, RobotShop). Na loja da Feetech no AliExpress costuma sair mais barato, mas não confirmei o preço de hoje. **6 × ~25 = ~150** |
 | 2 | Waveshare **Bus Servo Adapter (A)** | 1 | Placa 42 × 33 mm, entrada 9 a 12,6 V por borne ou jack 5,5 × 2,1, USB-C para o notebook. Jumper na posição **B** (controle por USB). | Liga o notebook ao barramento dos servos (decisão fechada). | **5** (4,99 na Waveshare) |
 | 3 | Fonte **12 V 10 A** (120 W) | 1 | Fonte de mesa fechada, tipo de notebook, com proteção de curto e sobrecorrente. Plugue P4 (5,5 × 2,1 ou 5,5 × 2,5: anote qual). Evite a "colmeia" aberta, que deixa os bornes da tomada expostos. | Pico realista de 6 a 8 A com o braço esticado e carregado; ver a seção 2 da auditoria. Uma de 5 A funciona, mas sem folga. | **15 a 20** |
 | 4 | Botão de emergência **cogumelo 22 mm** | 1 | Trava ao apertar, solta girando. Pelo menos **1 contato NF**. Profundidade abaixo do painel **≤ 48 mm**. Aceitar painel de **6 a 6,5 mm** (confira a espessura máxima no anúncio, já que a tampa é de acrílico de 6 a 6,35 mm). | Corta os +12 V dos servos fisicamente (decisão fechada). | **4 a 8** |
@@ -55,7 +55,7 @@ Arduino UNO + cabo USB, relé 5 V, resistores de **10 kΩ e 5,1 kΩ** (divisor p
 |---|---|---|
 | Rolamento lazy susan de 4" (102 mm, furo de 63 mm) | 1 | 3 a 6 |
 | Grampo C de 3" a 4" | 2 | 6 a 12 o par |
-| Parafusos M3, insertos, porcas, arruelas | ver `mapa_parafusos_v02c.md` | 8 a 12 |
+| Parafusos M3, insertos, porcas, arruelas | ver `mapa_parafusos_v03.md` | 8 a 12 |
 
 ## 7. Total e orçamento
 

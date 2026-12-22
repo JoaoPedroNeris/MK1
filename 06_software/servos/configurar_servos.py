@@ -101,6 +101,8 @@ class Barramento:
         self.w1(i, LOCK, 0)
         for a, n, v in escritas:
             (self.w1 if n == 1 else self.w2)(i, a, v)
+            if a == ID:
+                i = v                       # a partir daqui o servo so responde no ID novo
         self.w1(i, LOCK, 1)
 
     def procurar(self, ids=range(0, 21)):

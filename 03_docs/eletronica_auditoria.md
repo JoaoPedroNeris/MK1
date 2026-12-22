@@ -1,4 +1,4 @@
-# MK I v0.2c: auditoria da eletrônica (19/11/2026)
+# MK I v0.2c, vale para a v0.3: auditoria da eletrônica (19/11/2026)
 
 Conferência elétrica e física da eletrônica contra o projeto: correntes, fonte, fusível, ligação, encaixe na base, cabos e os riscos abertos da consolidação. A lista de compra está em `eletronica_lista_compra.md`.
 
@@ -168,7 +168,7 @@ Fontes: [datasheet do STS3215 (Core Electronics)](https://core-electronics.com.a
 ### Agora: você
 1. ~~Responder se posso alargar a janela USB da base~~ (feito: opção A). Abrir o lote 4 no PrusaSlicer e exportar o G-code de novo.
 2. Confirmar se fica sem o conversor 12→5 V.
-3. Revisar a lista e fazer o pedido. Confira que os servos são **12 V** (C018/C044/C047) e quantos horns vêm com cada um.
+3. Revisar a lista e fazer o pedido. Confira que os servos são **12 V** (C018 ou C047, não C044) e quantos horns vêm com cada um.
 4. Imprimir o lote 1 (cupom + armaduras laranja) e testar o cupom seguindo `cupom_teste_folgas.md`.
 5. Pendências antigas: fazer o merge do PR #2 no GitHub e salvar os documentos do Fusion.
 

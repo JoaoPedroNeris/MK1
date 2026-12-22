@@ -71,3 +71,7 @@ Por que a `garra_base` de `stl/garra` foi para o arquivo: era diferente da de `s
 | fusion_scripts/importar_montagem_v02.py | Lê de `05_visualizacao_fusion/montagem_b`. |
 | cad/montagem_v02.py | Lê a garra de `01_imprimir/03_garra`; grava em `05_visualizacao_fusion/montagem_b`. |
 | 03_docs/auditoria/auditoria.py, cargas.py, insertos.py | Importam de `02_cad_fonte/cad`; auditoria.py lê a garra de `01_imprimir/03_garra`. |
+
+## 22/12/2026 (v0.3)
+- `01_imprimir/` da v0.2c (STL, laser e lotes), mapa de parafusos, passa-cabos, mudanças da v0.2c, README antigo e 4 imagens foram para `99_arquivo/v0.2c/`.
+- `99_arquivo/v0.2c/03_garra/` é usado por `cad_v03/parts.py`: não mover.

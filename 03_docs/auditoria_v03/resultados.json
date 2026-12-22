@@ -1,0 +1,1877 @@
+{
+ "cargas": {
+  "massa_g": {
+   "base": 912,
+   "torre": 350,
+   "braco": 219,
+   "ante": 202,
+   "mao": 215
+  },
+  "pecas": {
+   "base": [
+    [
+     "base_plate",
+     344.8
+    ],
+    [
+     "base_shell",
+     291.3
+    ],
+    [
+     "faixa_frente",
+     7.9
+    ],
+    [
+     "base_lid",
+     194.2
+    ],
+    [
+     "pe_tpu",
+     2.1
+    ],
+    [
+     "pe_tpu",
+     2.1
+    ],
+    [
+     "pe_tpu",
+     2.1
+    ],
+    [
+     "pe_tpu",
+     2.1
+    ],
+    [
+     "pe_tpu",
+     2.1
+    ],
+    [
+     "pe_tpu",
+     2.1
+    ],
+    [
+     "sts3215",
+     55.0
+    ],
+    [
+     "horn",
+     6.0
+    ]
+   ],
+   "torre": [
+    [
+     "turret",
+     197.9
+    ],
+    [
+     "arco_torre",
+     1.4
+    ],
+    [
+     "arco_torre",
+     1.4
+    ],
+    [
+     "arco_torre",
+     1.4
+    ],
+    [
+     "arco_torre",
+     1.4
+    ],
+    [
+     "servo_cap",
+     11.3
+    ],
+    [
+     "servo_cap",
+     11.3
+    ],
+    [
+     "presilha_cabo",
+     1.3
+    ],
+    [
+     "sts3215",
+     55.0
+    ],
+    [
+     "horn",
+     6.0
+    ],
+    [
+     "sts3215",
+     55.0
+    ],
+    [
+     "horn",
+     6.0
+    ]
+   ],
+   "braco": [
+    [
+     "upper_arm",
+     106.6
+    ],
+    [
+     "upper_cover",
+     9.1
+    ],
+    [
+     "upper_armor_L",
+     3.6
+    ],
+    [
+     "upper_armor_R",
+     3.6
+    ],
+    [
+     "upper_friso",
+     0.7
+    ],
+    [
+     "servo_cap",
+     11.3
+    ],
+    [
+     "presilha_cabo",
+     1.3
+    ],
+    [
+     "presilha_cabo",
+     1.3
+    ],
+    [
+     "anel_junta",
+     3.5
+    ],
+    [
+     "anel_junta",
+     3.5
+    ],
+    [
+     "sts3215",
+     55.0
+    ],
+    [
+     "horn",
+     6.0
+    ]
+   ],
+   "ante": [
+    [
+     "forearm",
+     86.7
+    ],
+    [
+     "fore_cover",
+     8.3
+    ],
+    [
+     "fore_armor_L",
+     5.1
+    ],
+    [
+     "fore_armor_R",
+     5.1
+    ],
+    [
+     "fore_friso",
+     1.0
+    ],
+    [
+     "servo_cap",
+     11.3
+    ],
+    [
+     "presilha_cabo",
+     1.3
+    ],
+    [
+     "presilha_cabo",
+     1.3
+    ],
+    [
+     "anel_junta",
+     3.5
+    ],
+    [
+     "anel_junta",
+     3.5
+    ],
+    [
+     "sts3215",
+     55.0
+    ],
+    [
+     "horn",
+     6.0
+    ]
+   ],
+   "mao": [
+    [
+     "garra_base",
+     68.2
+    ],
+    [
+     "anel_junta",
+     3.5
+    ],
+    [
+     "anel_junta",
+     3.5
+    ],
+    [
+     "carcaca",
+     22.8
+    ],
+    [
+     "disco_espiral",
+     13.1
+    ],
+    [
+     "placa_guia",
+     20.0
+    ],
+    [
+     "mordente_1",
+     2.5
+    ],
+    [
+     "ponta_TPU_1",
+     0.2
+    ],
+    [
+     "mordente_2",
+     2.5
+    ],
+    [
+     "ponta_TPU_2",
+     0.2
+    ],
+    [
+     "mordente_3",
+     2.5
+    ],
+    [
+     "ponta_TPU_3",
+     0.2
+    ],
+    [
+     "presilha_cabo",
+     1.3
+    ],
+    [
+     "sts3215",
+     55.0
+    ],
+    [
+     "horn",
+     6.0
+    ]
+   ]
+  },
+  "alcance_ate_o_objeto_mm": 434,
+  "esticado_0g": [
+   15.1,
+   6.3,
+   1.2
+  ],
+  "esticado_50g": [
+   17.2,
+   7.7,
+   1.8
+  ],
+  "esticado_100g": [
+   19.4,
+   9.1,
+   2.4
+  ],
+  "esticado_150g": [
+   21.6,
+   10.4,
+   3.1
+  ],
+  "mesa": [
+   {
+    "R": 140,
+    "juntas": [
+     65,
+     -131,
+     -23
+    ],
+    "dentro_dos_limites": false,
+    "vazio": [
+     5.8,
+     2.0,
+     0.0
+    ],
+    "com_150g": [
+     7.7,
+     2.9,
+     0.0
+    ]
+   },
+   {
+    "R": 160,
+    "juntas": [
+     61,
+     -123,
+     -28
+    ],
+    "dentro_dos_limites": false,
+    "vazio": [
+     6.7,
+     2.4,
+     0.0
+    ],
+    "com_150g": [
+     8.9,
+     3.4,
+     0.0
+    ]
+   },
+   {
+    "R": 180,
+    "juntas": [
+     57,
+     -114,
+     -32
+    ],
+    "dentro_dos_limites": false,
+    "vazio": [
+     7.5,
+     2.7,
+     0.0
+    ],
+    "com_150g": [
+     10.1,
+     3.9,
+     0.0
+    ]
+   },
+   {
+    "R": 200,
+    "juntas": [
+     52,
+     -105,
+     -37
+    ],
+    "dentro_dos_limites": false,
+    "vazio": [
+     8.4,
+     3.1,
+     0.0
+    ],
+    "com_150g": [
+     11.3,
+     4.4,
+     0.0
+    ]
+   },
+   {
+    "R": 220,
+    "juntas": [
+     48,
+     -96,
+     -42
+    ],
+    "dentro_dos_limites": true,
+    "vazio": [
+     9.3,
+     3.4,
+     0.0
+    ],
+    "com_150g": [
+     12.4,
+     4.9,
+     0.0
+    ]
+   },
+   {
+    "R": 240,
+    "juntas": [
+     43,
+     -85,
+     -47
+    ],
+    "dentro_dos_limites": true,
+    "vazio": [
+     10.2,
+     3.8,
+     0.0
+    ],
+    "com_150g": [
+     13.6,
+     5.4,
+     0.0
+    ]
+   },
+   {
+    "R": 260,
+    "juntas": [
+     37,
+     -74,
+     -53
+    ],
+    "dentro_dos_limites": true,
+    "vazio": [
+     11.1,
+     4.1,
+     0.0
+    ],
+    "com_150g": [
+     14.8,
+     5.9,
+     0.0
+    ]
+   },
+   {
+    "R": 280,
+    "juntas": [
+     31,
+     -60,
+     -60
+    ],
+    "dentro_dos_limites": true,
+    "vazio": [
+     12.0,
+     4.4,
+     0.0
+    ],
+    "com_150g": [
+     16.0,
+     6.4,
+     0.0
+    ]
+   },
+   {
+    "R": 300,
+    "juntas": [
+     22,
+     -43,
+     -69
+    ],
+    "dentro_dos_limites": true,
+    "vazio": [
+     12.9,
+     4.8,
+     0.0
+    ],
+    "com_150g": [
+     17.2,
+     6.9,
+     0.0
+    ]
+   },
+   {
+    "R": 320,
+    "juntas": [
+     7,
+     -13,
+     -85
+    ],
+    "dentro_dos_limites": true,
+    "vazio": [
+     13.8,
+     5.1,
+     0.0
+    ],
+    "com_150g": [
+     18.4,
+     7.3,
+     0.0
+    ]
+   }
+  ],
+  "pior_0g": {
+   "ombro_total": 15.1,
+   "por_servo_50_50": 7.5,
+   "por_servo_70_30": 10.5,
+   "cotovelo": 6.3,
+   "punho": 1.2
+  },
+  "pior_50g": {
+   "ombro_total": 17.2,
+   "por_servo_50_50": 8.6,
+   "por_servo_70_30": 12.0,
+   "cotovelo": 7.7,
+   "punho": 1.8
+  },
+  "pior_100g": {
+   "ombro_total": 19.4,
+   "por_servo_50_50": 9.7,
+   "por_servo_70_30": 13.6,
+   "cotovelo": 9.0,
+   "punho": 2.4
+  },
+  "pior_150g": {
+   "ombro_total": 21.5,
+   "por_servo_50_50": 10.8,
+   "por_servo_70_30": 15.1,
+   "cotovelo": 10.4,
+   "punho": 3.1
+  }
+ },
+ "dentro_dos_limites": {
+  "poses": 1260,
+  "livres": 1037,
+  "por_tipo": {
+   "garra_x_braco": 0,
+   "torre": 3,
+   "base": 126,
+   "mesa": 178
+  }
+ },
+ "eletronica": {
+  "x carcaca": {
+   "arduino_uno": 0.0,
+   "usb_do_uno": 0.0,
+   "plugue_usb": 0.0,
+   "waveshare": 0.0,
+   "rele": 0.0,
+   "fusivel": 0.0,
+   "wago": 0.0,
+   "jack": 0.0,
+   "estop": 0.0
+  },
+  "x servo de giro": {},
+  "entre si": [],
+  "x torre": {},
+  "botao x torre: folga": 5.9,
+  "lid x cubo: folga": 17.0
+ },
+ "espessura": {
+  "base_shell": {
+   "p01": 2.21,
+   "min": 2.0,
+   "onde": [
+    -62.8,
+    20.0,
+    0.0
+   ],
+   "frac_menor_3_2": 0.139,
+   "frac_menor_1_2": 0.0
+  },
+  "faixa_frente": {
+   "p01": 1.65,
+   "min": 1.65,
+   "onde": [
+    97.8,
+    -49.2,
+    29.8
+   ],
+   "frac_menor_3_2": 0.898,
+   "frac_menor_1_2": 0.0
+  },
+  "pe_tpu": {
+   "p01": 5.0,
+   "min": 5.0,
+   "onde": [
+    -4.0,
+    3.8,
+    5.0
+   ],
+   "frac_menor_3_2": 0.0,
+   "frac_menor_1_2": 0.0
+  },
+  "turret": {
+   "p01": 3.32,
+   "min": 2.05,
+   "onde": [
+    -3.6,
+    -3.9,
+    -13.7
+   ],
+   "frac_menor_3_2": 0.006,
+   "frac_menor_1_2": 0.0
+  },
+  "arco_torre": {
+   "p01": 1.4,
+   "min": 1.4,
+   "onde": [
+    60.5,
+    -16.0,
+    7.4
+   ],
+   "frac_menor_3_2": 0.726,
+   "frac_menor_1_2": 0.0
+  },
+  "servo_cap": {
+   "p01": 3.0,
+   "min": 2.4,
+   "onde": [
+    -25.3,
+    19.1,
+    11.2
+   ],
+   "frac_menor_3_2": 0.042,
+   "frac_menor_1_2": 0.0
+  },
+  "upper_arm": {
+   "p01": 3.0,
+   "min": 1.54,
+   "onde": [
+    6.9,
+    42.8,
+    -7.5
+   ],
+   "frac_menor_3_2": 0.013,
+   "frac_menor_1_2": 0.0
+  },
+  "forearm": {
+   "p01": 2.02,
+   "min": 1.34,
+   "onde": [
+    103.0,
+    18.2,
+    -5.2
+   ],
+   "frac_menor_3_2": 0.019,
+   "frac_menor_1_2": 0.0
+  },
+  "anel_junta": {
+   "p01": 1.3,
+   "min": 1.3,
+   "onde": [
+    -0.7,
+    1.3,
+    -20.6
+   ],
+   "frac_menor_3_2": 0.638,
+   "frac_menor_1_2": 0.0
+  },
+  "presilha_cabo": {
+   "p01": 3.0,
+   "min": 3.0,
+   "onde": [
+    1.5,
+    5.8,
+    2.7
+   ],
+   "frac_menor_3_2": 0.019,
+   "frac_menor_1_2": 0.0
+  },
+  "garra_base": {
+   "p01": 3.2,
+   "min": 1.5,
+   "onde": [
+    21.3,
+    -6.2,
+    -66.8
+   ],
+   "frac_menor_3_2": 0.008,
+   "frac_menor_1_2": 0.0
+  },
+  "carcaca": {
+   "p01": 3.19,
+   "min": 2.5,
+   "onde": [
+    -0.6,
+    -37.5,
+    2.5
+   ],
+   "frac_menor_3_2": 0.007,
+   "frac_menor_1_2": 0.0
+  },
+  "disco_espiral": {
+   "p01": 3.6,
+   "min": 1.3,
+   "onde": [
+    8.2,
+    5.8,
+    3.1
+   ],
+   "frac_menor_3_2": 0.009,
+   "frac_menor_1_2": 0.0
+  },
+  "teste_garfo": {
+   "p01": 1.87,
+   "min": 1.5,
+   "onde": [
+    -6.2,
+    22.2,
+    -6.1
+   ],
+   "frac_menor_3_2": 0.016,
+   "frac_menor_1_2": 0.0
+  },
+  "teste_bolso": {
+   "p01": 3.0,
+   "min": 3.0,
+   "onde": [
+    -25.2,
+    -19.2,
+    -12.1
+   ],
+   "frac_menor_3_2": 0.021,
+   "frac_menor_1_2": 0.0
+  },
+  "upper_cover": {
+   "p01": 3.0,
+   "min": 3.0,
+   "onde": [
+    90.4,
+    -9.7,
+    -17.0
+   ],
+   "frac_menor_3_2": 0.869,
+   "frac_menor_1_2": 0.0
+  },
+  "upper_friso": {
+   "p01": 1.1,
+   "min": 1.1,
+   "onde": [
+    82.2,
+    -0.2,
+    16.9
+   ],
+   "frac_menor_3_2": 0.836,
+   "frac_menor_1_2": 0.135
+  },
+  "upper_armor": {
+   "p01": 2.32,
+   "min": 2.32,
+   "onde": [
+    112.6,
+    20.9,
+    11.8
+   ],
+   "frac_menor_3_2": 0.86,
+   "frac_menor_1_2": 0.0
+  },
+  "fore_cover": {
+   "p01": 3.0,
+   "min": 3.0,
+   "onde": [
+    92.1,
+    -2.4,
+    -20.0
+   ],
+   "frac_menor_3_2": 0.898,
+   "frac_menor_1_2": 0.0
+  },
+  "fore_friso": {
+   "p01": 1.1,
+   "min": 1.1,
+   "onde": [
+    83.7,
+    -3.1,
+    16.9
+   ],
+   "frac_menor_3_2": 0.834,
+   "frac_menor_1_2": 0.1585
+  },
+  "fore_armor": {
+   "p01": 2.32,
+   "min": 2.32,
+   "onde": [
+    102.0,
+    20.9,
+    11.8
+   ],
+   "frac_menor_3_2": 0.909,
+   "frac_menor_1_2": 0.0
+  }
+ },
+ "export": {
+  "stl": [
+   {
+    "arquivo": "00_teste_primeiro/teste_bolso.stl",
+    "qtd": 1,
+    "cor": "qualquer (mesmo filamento do braco)",
+    "suporte": false,
+    "medidas": [
+     66.7,
+     38.5,
+     29.6
+    ],
+    "cm3": 30.4,
+    "area_mesa_cm2": 23.1,
+    "balanco_cm2": 0.9
+   },
+   {
+    "arquivo": "00_teste_primeiro/teste_garfo.stl",
+    "qtd": 1,
+    "cor": "qualquer (mesmo filamento do braco)",
+    "suporte": true,
+    "medidas": [
+     60.0,
+     55.0,
+     48.0
+    ],
+    "cm3": 36.1,
+    "area_mesa_cm2": 0.3,
+    "balanco_cm2": 13.7
+   },
+   {
+    "arquivo": "01_base/base_shell.stl",
+    "qtd": 1,
+    "cor": "preto",
+    "suporte": true,
+    "medidas": [
+     194.0,
+     180.0,
+     55.0
+    ],
+    "cm3": 251.4,
+    "area_mesa_cm2": 341.8,
+    "balanco_cm2": 7.0
+   },
+   {
+    "arquivo": "01_base/turret.stl",
+    "qtd": 1,
+    "cor": "preto",
+    "suporte": true,
+    "medidas": [
+     132.0,
+     132.0,
+     87.6
+    ],
+    "cm3": 330.9,
+    "area_mesa_cm2": 5.4,
+    "balanco_cm2": 131.1
+   },
+   {
+    "arquivo": "01_base/arco_torre_x4.stl",
+    "qtd": 4,
+    "cor": "laranja",
+    "suporte": false,
+    "medidas": [
+     15.2,
+     64.6,
+     2.6
+    ],
+    "cm3": 1.1,
+    "area_mesa_cm2": 4.8,
+    "balanco_cm2": 0.0
+   },
+   {
+    "arquivo": "01_base/faixa_frente.stl",
+    "qtd": 1,
+    "cor": "laranja",
+    "suporte": false,
+    "medidas": [
+     27.4,
+     115.4,
+     2.5
+    ],
+    "cm3": 6.3,
+    "area_mesa_cm2": 25.1,
+    "balanco_cm2": 0.0
+   },
+   {
+    "arquivo": "01_base/pe_TPU_x6.stl",
+    "qtd": 6,
+    "cor": "TPU 95A",
+    "suporte": false,
+    "medidas": [
+     22.0,
+     22.0,
+     5.0
+    ],
+    "cm3": 1.9,
+    "area_mesa_cm2": 3.8,
+    "balanco_cm2": 0.0
+   },
+   {
+    "arquivo": "02_braco/upper_arm.stl",
+    "qtd": 1,
+    "cor": "preto",
+    "suporte": true,
+    "medidas": [
+     204.8,
+     96.5,
+     48.0
+    ],
+    "cm3": 123.0,
+    "area_mesa_cm2": 0.3,
+    "balanco_cm2": 63.6
+   },
+   {
+    "arquivo": "02_braco/forearm.stl",
+    "qtd": 1,
+    "cor": "preto",
+    "suporte": true,
+    "medidas": [
+     194.8,
+     55.0,
+     48.0
+    ],
+    "cm3": 95.2,
+    "area_mesa_cm2": 0.3,
+    "balanco_cm2": 57.5
+   },
+   {
+    "arquivo": "02_braco/servo_cap_x4.stl",
+    "qtd": 4,
+    "cor": "preto",
+    "suporte": false,
+    "medidas": [
+     66.7,
+     38.5,
+     5.8
+    ],
+    "cm3": 8.9,
+    "area_mesa_cm2": 15.0,
+    "balanco_cm2": 0.8
+   },
+   {
+    "arquivo": "02_braco/upper_cover.stl",
+    "qtd": 1,
+    "cor": "preto",
+    "suporte": false,
+    "medidas": [
+     89.8,
+     32.5,
+     3.0
+    ],
+    "cm3": 7.2,
+    "area_mesa_cm2": 22.4,
+    "balanco_cm2": 0.0
+   },
+   {
+    "arquivo": "02_braco/fore_cover.stl",
+    "qtd": 1,
+    "cor": "preto",
+    "suporte": false,
+    "medidas": [
+     79.8,
+     32.5,
+     3.0
+    ],
+    "cm3": 6.5,
+    "area_mesa_cm2": 20.4,
+    "balanco_cm2": 0.0
+   },
+   {
+    "arquivo": "02_braco/upper_armor_L.stl",
+    "qtd": 1,
+    "cor": "laranja",
+    "suporte": false,
+    "medidas": [
+     54.0,
+     27.5,
+     9.3
+    ],
+    "cm3": 2.8,
+    "area_mesa_cm2": 9.0,
+    "balanco_cm2": 0.0
+   },
+   {
+    "arquivo": "02_braco/upper_armor_R.stl",
+    "qtd": 1,
+    "cor": "laranja",
+    "suporte": false,
+    "medidas": [
+     54.0,
+     27.5,
+     9.3
+    ],
+    "cm3": 2.8,
+    "area_mesa_cm2": 9.0,
+    "balanco_cm2": 0.0
+   },
+   {
+    "arquivo": "02_braco/fore_armor_L.stl",
+    "qtd": 1,
+    "cor": "laranja",
+    "suporte": false,
+    "medidas": [
+     71.0,
+     27.5,
+     9.3
+    ],
+    "cm3": 4.0,
+    "area_mesa_cm2": 12.7,
+    "balanco_cm2": 0.0
+   },
+   {
+    "arquivo": "02_braco/fore_armor_R.stl",
+    "qtd": 1,
+    "cor": "laranja",
+    "suporte": false,
+    "medidas": [
+     71.0,
+     27.5,
+     9.3
+    ],
+    "cm3": 4.0,
+    "area_mesa_cm2": 12.7,
+    "balanco_cm2": 0.0
+   },
+   {
+    "arquivo": "02_braco/upper_friso.stl",
+    "qtd": 1,
+    "cor": "laranja",
+    "suporte": false,
+    "medidas": [
+     38.5,
+     9.5,
+     1.8
+    ],
+    "cm3": 0.5,
+    "area_mesa_cm2": 3.2,
+    "balanco_cm2": 0.0
+   },
+   {
+    "arquivo": "02_braco/fore_friso.stl",
+    "qtd": 1,
+    "cor": "laranja",
+    "suporte": false,
+    "medidas": [
+     55.5,
+     9.5,
+     1.8
+    ],
+    "cm3": 0.8,
+    "area_mesa_cm2": 4.8,
+    "balanco_cm2": 0.0
+   },
+   {
+    "arquivo": "02_braco/anel_junta_x6.stl",
+    "qtd": 6,
+    "cor": "laranja",
+    "suporte": false,
+    "medidas": [
+     46.8,
+     46.8,
+     3.5
+    ],
+    "cm3": 2.7,
+    "area_mesa_cm2": 6.5,
+    "balanco_cm2": 2.9
+   },
+   {
+    "arquivo": "03_garra/garra_base.stl",
+    "qtd": 1,
+    "cor": "preto",
+    "suporte": true,
+    "medidas": [
+     91.7,
+     48.0,
+     96.9
+    ],
+    "cm3": 75.0,
+    "area_mesa_cm2": 11.0,
+    "balanco_cm2": 23.0
+   },
+   {
+    "arquivo": "03_garra/carcaca.stl",
+    "qtd": 1,
+    "cor": "preto",
+    "suporte": false,
+    "medidas": [
+     91.7,
+     78.0,
+     9.0
+    ],
+    "cm3": 19.1,
+    "area_mesa_cm2": 42.1,
+    "balanco_cm2": 0.0
+   },
+   {
+    "arquivo": "03_garra/disco_espiral.stl",
+    "qtd": 1,
+    "cor": "laranja",
+    "suporte": false,
+    "medidas": [
+     62.0,
+     62.0,
+     5.6
+    ],
+    "cm3": 10.3,
+    "area_mesa_cm2": 24.2,
+    "balanco_cm2": 1.0
+   },
+   {
+    "arquivo": "04_cabos/presilha_cabo_x7.stl",
+    "qtd": 7,
+    "cor": "preto",
+    "suporte": false,
+    "medidas": [
+     6.2,
+     21.2,
+     10.0
+    ],
+    "cm3": 1.0,
+    "area_mesa_cm2": 0.8,
+    "balanco_cm2": 0.2
+   }
+  ],
+  "laser": [
+   {
+    "arquivo": "base_lid_preta_6mm.dxf",
+    "medidas": [
+     184.0,
+     164.0
+    ],
+    "cortes": 17,
+    "furo_ate_borda": 3.6,
+    "entre_furos": 3.3
+   },
+   {
+    "arquivo": "base_plate_preta_6mm.dxf",
+    "medidas": [
+     269.0,
+     180.0
+    ],
+    "cortes": 5,
+    "furo_ate_borda": 10.7,
+    "entre_furos": 100.6
+   }
+  ]
+ },
+ "faixas": {
+  "ombro": {
+   "bate_+": [
+    117.5,
+    107.8
+   ],
+   "+": 115.0,
+   "bate_-": [
+    -27.5,
+    78.7
+   ],
+   "-": -25.0
+  },
+  "cotovelo": {
+   "bate_+": [
+    117.5,
+    53.9
+   ],
+   "+": 115.0,
+   "bate_-": [
+    -110.0,
+    40.6
+   ],
+   "-": -107.5
+  },
+  "punho": {
+   "bate_+": [
+    117.5,
+    53.9
+   ],
+   "+": 115.0,
+   "bate_-": [
+    -117.5,
+    70.5
+   ],
+   "-": -115.0
+  },
+  "torre_x_base": 0.0
+ },
+ "malhas": {
+  "base_shell": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    194.0,
+    180.0,
+    55.0
+   ],
+   "cm3": 251.4,
+   "cabe_220": true
+  },
+  "faixa_frente": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    7.4,
+    115.4,
+    27.4
+   ],
+   "cm3": 6.3,
+   "cabe_220": true
+  },
+  "pe_tpu": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    22.0,
+    22.0,
+    5.0
+   ],
+   "cm3": 1.9,
+   "cabe_220": true
+  },
+  "turret": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    132.0,
+    132.0,
+    87.6
+   ],
+   "cm3": 330.9,
+   "cabe_220": true
+  },
+  "arco_torre": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    15.2,
+    64.6,
+    2.6
+   ],
+   "cm3": 1.1,
+   "cabe_220": true
+  },
+  "servo_cap": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    66.7,
+    38.5,
+    5.8
+   ],
+   "cm3": 8.9,
+   "cabe_220": true
+  },
+  "upper_arm": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    204.8,
+    96.5,
+    48.0
+   ],
+   "cm3": 123.0,
+   "cabe_220": true
+  },
+  "forearm": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    194.8,
+    55.0,
+    48.0
+   ],
+   "cm3": 95.2,
+   "cabe_220": true
+  },
+  "anel_junta": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    46.8,
+    3.5,
+    46.8
+   ],
+   "cm3": 2.7,
+   "cabe_220": true
+  },
+  "presilha_cabo": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    10.0,
+    21.2,
+    6.2
+   ],
+   "cm3": 1.0,
+   "cabe_220": true
+  },
+  "garra_base": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    91.7,
+    48.0,
+    96.9
+   ],
+   "cm3": 75.0,
+   "cabe_220": true
+  },
+  "carcaca": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    91.7,
+    78.0,
+    9.0
+   ],
+   "cm3": 19.1,
+   "cabe_220": true
+  },
+  "disco_espiral": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    62.0,
+    62.0,
+    5.6
+   ],
+   "cm3": 10.3,
+   "cabe_220": true
+  },
+  "teste_garfo": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    60.0,
+    55.0,
+    48.0
+   ],
+   "cm3": 36.1,
+   "cabe_220": true
+  },
+  "teste_bolso": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    66.7,
+    38.5,
+    29.6
+   ],
+   "cm3": 30.4,
+   "cabe_220": true
+  },
+  "upper_cover": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    89.8,
+    32.5,
+    3.0
+   ],
+   "cm3": 7.2,
+   "cabe_220": true
+  },
+  "upper_friso": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    38.5,
+    9.5,
+    1.8
+   ],
+   "cm3": 0.5,
+   "cabe_220": true
+  },
+  "upper_armor": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    54.0,
+    9.3,
+    27.5
+   ],
+   "cm3": 2.8,
+   "cabe_220": true
+  },
+  "fore_cover": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    79.8,
+    32.5,
+    3.0
+   ],
+   "cm3": 6.5,
+   "cabe_220": true
+  },
+  "fore_friso": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    55.5,
+    9.5,
+    1.8
+   ],
+   "cm3": 0.8,
+   "cabe_220": true
+  },
+  "fore_armor": {
+   "estanque": true,
+   "corpos": 1,
+   "medidas": [
+    71.0,
+    9.3,
+    27.5
+   ],
+   "cm3": 4.0,
+   "cabe_220": true
+  }
+ },
+ "montagem_servo": {
+  "teste_bolso": 0.0,
+  "ombro +1": 0.0,
+  "ombro -1": 0.0,
+  "plugues do ombro entre si": 0.0,
+  "giro na carcaca": 0.0,
+  "garra": 0.0
+ },
+ "paradas": [],
+ "parafusos": [
+  {
+   "nome": "tampa do servo, tras",
+   "qtd": 8,
+   "M3": 8,
+   "rosca_mm": 4.8,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "tampa do servo, frente",
+   "qtd": 4,
+   "M3": 8,
+   "rosca_mm": 4.8,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "tampa de baixo + presilha (braco, x=40)",
+   "qtd": 1,
+   "M3": 14,
+   "rosca_mm": 4.8,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "tampa de baixo + presilha (braco, x=119)",
+   "qtd": 1,
+   "M3": 14,
+   "rosca_mm": 4.8,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "tampa de baixo + presilha (antebraco, x=40)",
+   "qtd": 1,
+   "M3": 14,
+   "rosca_mm": 4.8,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "tampa de baixo + presilha (antebraco, x=109)",
+   "qtd": 1,
+   "M3": 14,
+   "rosca_mm": 4.8,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "presilha da torre",
+   "qtd": 1,
+   "M3": 12,
+   "rosca_mm": 5.8,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "garfo no horn livre (cotovelo/punho)",
+   "qtd": 8,
+   "M3": 8,
+   "rosca_mm": 2.35,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "horn"
+  },
+  {
+   "nome": "garfo no horn do motor (cotovelo/punho)",
+   "qtd": 8,
+   "M3": 8,
+   "rosca_mm": 2.35,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "horn"
+  },
+  {
+   "nome": "garfo no horn do motor (ombro)",
+   "qtd": 8,
+   "M3": 8,
+   "rosca_mm": 2.35,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "horn"
+  },
+  {
+   "nome": "torre no horn do giro (por cima)",
+   "qtd": 4,
+   "M3": 8,
+   "rosca_mm": 2.35,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "horn"
+  },
+  {
+   "nome": "disco espiral no horn",
+   "qtd": 4,
+   "M3": 6,
+   "rosca_mm": 2.35,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "horn"
+  },
+  {
+   "nome": "flange da garra 1",
+   "qtd": 1,
+   "M3": 8,
+   "rosca_mm": 4.8,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "flange da garra 2",
+   "qtd": 1,
+   "M3": 8,
+   "rosca_mm": 4.8,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "flange da garra 3",
+   "qtd": 1,
+   "M3": 8,
+   "rosca_mm": 4.8,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "placa-guia na carcaca",
+   "qtd": 3,
+   "M3": 12,
+   "rosca_mm": 6.0,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "presilha do punho",
+   "qtd": 1,
+   "M3": 12,
+   "rosca_mm": 5.8,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "tampa da base 1",
+   "qtd": 1,
+   "M3": 12,
+   "rosca_mm": 5.6,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "placa da base 1",
+   "qtd": 1,
+   "M3": 12,
+   "rosca_mm": 5.6,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "tampa da base 2",
+   "qtd": 1,
+   "M3": 12,
+   "rosca_mm": 5.6,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "placa da base 2",
+   "qtd": 1,
+   "M3": 12,
+   "rosca_mm": 5.6,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "tampa da base 3",
+   "qtd": 1,
+   "M3": 12,
+   "rosca_mm": 5.6,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "placa da base 3",
+   "qtd": 1,
+   "M3": 12,
+   "rosca_mm": 5.6,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "tampa da base 4",
+   "qtd": 1,
+   "M3": 12,
+   "rosca_mm": 5.6,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  },
+  {
+   "nome": "placa da base 4",
+   "qtd": 1,
+   "M3": 12,
+   "rosca_mm": 5.6,
+   "apoio_cabeca": 1.0,
+   "haste_bate": 0.0,
+   "cabeca_bate": 0.0,
+   "chave_bate": 0.0,
+   "alvo": "inserto"
+  }
+ ],
+ "paredes_furos": [
+  {
+   "peca": "upper_arm",
+   "furo": "tampa do servo (16,0)",
+   "parede": 2.68,
+   "fundo": 20.6
+  },
+  {
+   "peca": "upper_arm",
+   "furo": "tampa do servo (-41,12)",
+   "parede": 3.18,
+   "fundo": 3.1
+  },
+  {
+   "peca": "upper_arm",
+   "furo": "tampa do servo (-41,-12)",
+   "parede": 3.18,
+   "fundo": 20.6
+  },
+  {
+   "peca": "forearm",
+   "furo": "tampa do servo (16,0)",
+   "parede": 2.68,
+   "fundo": 20.6
+  },
+  {
+   "peca": "forearm",
+   "furo": "tampa do servo (-41,12)",
+   "parede": 3.18,
+   "fundo": 3.1
+  },
+  {
+   "peca": "forearm",
+   "furo": "tampa do servo (-41,-12)",
+   "parede": 3.18,
+   "fundo": 20.6
+  },
+  {
+   "peca": "turret",
+   "furo": "tampa do servo (16,0)",
+   "parede": 2.68,
+   "fundo": 59.6
+  },
+  {
+   "peca": "turret",
+   "furo": "tampa do servo (-41,12)",
+   "parede": 2.78,
+   "fundo": 59.6
+  },
+  {
+   "peca": "turret",
+   "furo": "tampa do servo (-41,-12)",
+   "parede": 2.78,
+   "fundo": 59.6
+  },
+  {
+   "peca": "turret",
+   "furo": "tampa do servo (16,0)",
+   "parede": 2.68,
+   "fundo": 59.6
+  },
+  {
+   "peca": "turret",
+   "furo": "tampa do servo (-41,12)",
+   "parede": 2.78,
+   "fundo": 59.6
+  },
+  {
+   "peca": "turret",
+   "furo": "tampa do servo (-41,-12)",
+   "parede": 2.78,
+   "fundo": 59.6
+  },
+  {
+   "peca": "upper_arm",
+   "furo": "tampa de baixo",
+   "parede": 2.88,
+   "fundo": 5.5
+  },
+  {
+   "peca": "upper_arm",
+   "furo": "tampa de baixo",
+   "parede": 3.18,
+   "fundo": 23.1
+  },
+  {
+   "peca": "forearm",
+   "furo": "tampa de baixo",
+   "parede": 2.88,
+   "fundo": 5.5
+  },
+  {
+   "peca": "forearm",
+   "furo": "tampa de baixo",
+   "parede": 3.18,
+   "fundo": 23.1
+  },
+  {
+   "peca": "turret",
+   "furo": "presilha",
+   "parede": 3.28,
+   "fundo": 10.9
+  },
+  {
+   "peca": "garra_base",
+   "furo": "flange (41,9)",
+   "parede": 3.21,
+   "fundo": 32.6
+  },
+  {
+   "peca": "garra_base",
+   "furo": "flange (41,-9)",
+   "parede": 3.21,
+   "fundo": 32.6
+  },
+  {
+   "peca": "garra_base",
+   "furo": "flange (-39,0)",
+   "parede": 4.38,
+   "fundo": 7.6
+  },
+  {
+   "peca": "garra_base",
+   "furo": "presilha",
+   "parede": 9.3,
+   "fundo": 4.3
+  },
+  {
+   "peca": "carcaca",
+   "furo": "orelha",
+   "parede": 3.38,
+   "fundo": 2.5
+  },
+  {
+   "peca": "carcaca",
+   "furo": "orelha",
+   "parede": 3.38,
+   "fundo": 2.5
+  },
+  {
+   "peca": "carcaca",
+   "furo": "orelha",
+   "parede": 3.38,
+   "fundo": 2.5
+  },
+  {
+   "peca": "base_shell",
+   "furo": "coluna topo",
+   "parede": 3.38,
+   "fundo": 37.0
+  },
+  {
+   "peca": "base_shell",
+   "furo": "coluna fundo",
+   "parede": 3.38,
+   "fundo": 37.0
+  },
+  {
+   "peca": "base_shell",
+   "furo": "coluna topo",
+   "parede": 3.21,
+   "fundo": 37.0
+  },
+  {
+   "peca": "base_shell",
+   "furo": "coluna fundo",
+   "parede": 3.38,
+   "fundo": 37.0
+  },
+  {
+   "peca": "base_shell",
+   "furo": "coluna topo",
+   "parede": 3.21,
+   "fundo": 37.0
+  },
+  {
+   "peca": "base_shell",
+   "furo": "coluna fundo",
+   "parede": 3.38,
+   "fundo": 37.0
+  },
+  {
+   "peca": "base_shell",
+   "furo": "coluna topo",
+   "parede": 3.38,
+   "fundo": 37.0
+  },
+  {
+   "peca": "base_shell",
+   "furo": "coluna fundo",
+   "parede": 3.38,
+   "fundo": 37.0
+  }
+ ]
+}

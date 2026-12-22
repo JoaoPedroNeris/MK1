@@ -351,7 +351,7 @@ def build():
 def run(_context: str):
     import os
     d, occs = build()
-    out = r'C:\Users\jpinh\MK1\01_imprimir\03_garra'
+    out = r'C:\Users\jpinh\MK1\99_arquivo\v0.2c\03_garra'   # v0.3: carcaca, disco e garra_base finais saem de cad_v03
     os.makedirs(out, exist_ok=True)
     em = d.exportManager
     for b in occs['garra_base'].component.bRepBodies:

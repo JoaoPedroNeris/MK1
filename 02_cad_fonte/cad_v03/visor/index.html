@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Visor 3D do MK I v0.3</title>
+<meta name="claude:search" content="Visor 3D interativo de um braço robótico de mesa preto e laranja. Dá para girar a cena, mover cada junta com controles deslizantes, separar as peças e tocar numa peça para ver o nome dela.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#15171a,#f3f1ee);--mut:light-dark(#5a5f66,#a9adb3);--lar:light-dark(#c94700,#ff8a3c);--lin:light-dark(#d9dbde,#34383e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Barlow",system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 320px}
+#v{position:relative;background:light-dark(#ecebe9,#a3a5a8);overflow:hidden;touch-action:none}#v canvas{display:block;width:100%;height:100%}
+#nome{position:absolute;left:16px;bottom:14px;margin:0;font-size:15px;background:var(--bg);padding:6px 10px;border-radius:4px}
+aside{padding:22px 20px;overflow-y:auto;border-left:1px solid var(--lin)}
+h1{font-size:32px;line-height:1.05;font-weight:700;margin:0 0 6px}
+p{margin:0 0 16px;color:var(--mut);font-size:15px}
+label{display:grid;grid-template-columns:1fr auto;margin-bottom:8px}output{font-variant-numeric:tabular-nums;color:var(--lar);font-weight:600}
+input[type=range]{grid-column:1/-1;width:100%;height:32px;accent-color:#f26a10;margin:0}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 14px;border:1px solid var(--lin);border-radius:4px;background:none;color:inherit;cursor:pointer}
+button:hover{border-color:var(--lar)}:focus-visible{outline:2px solid var(--lar);outline-offset:2px}
+#av{min-height:3em;color:var(--ink)}
+@media(max-width:680px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:52% minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--lin);padding:16px}h1{font-size:26px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet"></head><body>
+<main id="v"><p id="nome" aria-live="polite">Carregando as peças…</p></main>
+<aside><h1>MK I v0.3</h1><p>Arraste para girar, role ou pince para aproximar. Toque numa peça para ver o nome do arquivo.</p>
+<div id="js"></div>
+<div class="b"><button data-p="0">Pose padrão</button><button data-p="1">Pegar na mesa</button><button data-p="2">Esticado</button><button data-p="3">Recolhido</button></div>
+<label for="exp">Separar as peças<output id="o-exp">0%</output><input type="range" id="exp" min="0" max="100" value="0"></label>
+<p id="av" role="status"></p></aside>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const $=i=>document.getElementById(i),v=$('v'),rad=Math.PI/180;
+const [M,...itens]=await(await fetch('cena.json')).json();
+const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.1;v.prepend(r.domElement);
+const cena=new T.Scene();cena.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;cena.environmentIntensity=.8;
+const cam=new T.PerspectiveCamera(28,1,10,6000),oc=new OrbitControls(cam,r.domElement);cam.position.set(780,480,820);oc.target.set(90,130,0);oc.maxPolarAngle=1.62;oc.minDistance=250;oc.maxDistance=2500;
+const mundo=new T.Group(),G={};mundo.rotation.x=-Math.PI/2;cena.add(mundo);
+for(const g of['base','torre','braco','ante','mao'])G[g]=new T.Group();
+mundo.add(G.base,G.torre);G.torre.add(G.braco);G.braco.add(G.ante);G.ante.add(G.mao);
+G.torre.position.z=M.zt;G.braco.position.set(M.sx,0,M.sz);G.ante.position.x=M.L1;G.mao.position.x=M.L2;
+const dec=(b,C)=>new C(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer);
+const centro={base:[0,0,30],torre:[0,0,30],braco:[80,0,0],ante:[75,0,0],mao:[60,0,0]},pecas=[];
+for(const i of itens){const q=dec(i.v,Int16Array),f=dec(i.f,Uint16Array),p=new Float32Array(f.length*3);
+ for(let k=0;k<f.length;k++)for(let j=0;j<3;j++)p[k*3+j]=q[f[k]*3+j]/100;
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.computeVertexNormals();g.computeBoundingBox();
+ const metal=/horn|lazy/.test(i.n),m=new T.Mesh(g,new T.MeshStandardMaterial({color:new T.Color().setRGB(...i.c,T.SRGBColorSpace),roughness:metal?.35:.55,metalness:metal?.9:0}));
+ m.castShadow=m.receiveShadow=true;m.name=i.n;m.userData.impresso=i.p;
+ const c=g.boundingBox.getCenter(new T.Vector3()).sub(new T.Vector3(...centro[i.g]));if(i.g=='base')c.set(0,c.y*.25,c.z);if(i.g=='torre')c.multiplyScalar(.6);
+ m.userData.d=c;m.add(new T.LineSegments(new T.EdgesGeometry(g,28),new T.LineBasicMaterial({color:i.c[0]>.5?0x7a2a00:0x55585e,transparent:true,opacity:.5})));
+ G[i.g].add(m);pecas.push(m)}
+const chao=new T.Mesh(new T.CircleGeometry(3000,64),new T.ShadowMaterial({opacity:.22}));chao.rotation.x=-Math.PI/2;chao.position.y=M.mesa;chao.receiveShadow=true;cena.add(chao);
+const s=new T.DirectionalLight(0xffffff,2.4);s.position.set(250,650,350);s.castShadow=true;s.shadow.mapSize.set(2048,2048);Object.assign(s.shadow.camera,{left:-520,right:520,top:520,bottom:-520,far:1600});s.shadow.normalBias=.6;s.shadow.bias=-.0006;cena.add(s);
+const J=[['giro','Giro da base'],['ombro','Ombro'],['cotovelo','Cotovelo'],['punho','Punho']];
+const P={...M.pose},poses=[M.pose,{giro:0,ombro:48.7,cotovelo:-105,punho:-33.7},{giro:0,ombro:0,cotovelo:0,punho:0},{giro:0,ombro:100,cotovelo:-105,punho:-60}];
+$('js').innerHTML=J.map(([k,n])=>`<label for="j-${k}">${n}<output id="o-${k}"></output><input type="range" id="j-${k}" min="${M.lim[k][0]}" max="${M.lim[k][1]}"></label>`).join('');
+let pede=0;const desenha=()=>{if(!pede){pede=1;requestAnimationFrame(()=>{pede=0;oc.update();r.render(cena,cam)})}};
+const u=new T.Vector3();
+function aplica(){G.torre.rotation.z=P.giro*rad;G.braco.rotation.y=-P.ombro*rad;G.ante.rotation.y=-P.cotovelo*rad;G.mao.rotation.y=-P.punho*rad;
+ const e=$('exp').value/100;for(const m of pecas)m.position.copy(m.userData.d).multiplyScalar(e*1.1);$('o-exp').value=Math.round(e*100)+'%';
+ for(const[k]of J){$('j-'+k).value=P[k];$('o-'+k).value=Math.round(P[k])+'°'}
+ mundo.updateMatrixWorld(true);let min=1e9;if(!e)for(const g of['braco','ante','mao'])for(const m of G[g].children)if(m.isMesh){const a=m.geometry.attributes.position;for(let i=0;i<a.count;i+=2)min=Math.min(min,u.fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld).y)}
+ $('av').textContent=e?'':min<M.mesa?'Nesta pose o braço atravessa a mesa. O software precisa impedir.':'Ponto mais baixo do braço: '+Math.round(min-M.mesa)+' mm acima da mesa. O visor não testa batida contra a base.';desenha()}
+for(const[k]of J)$('j-'+k).addEventListener('input',e=>{P[k]=+e.target.value;aplica()});
+$('exp').addEventListener('input',aplica);
+for(const b of document.querySelectorAll('[data-p]'))b.addEventListener('click',()=>{Object.assign(P,poses[b.dataset.p]);aplica()});
+oc.addEventListener('change',desenha);
+const raio=new T.Raycaster();let x0,y0,sel;
+r.domElement.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
+r.domElement.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-x0,e.clientY-y0)>5)return;const b=r.domElement.getBoundingClientRect();
+ raio.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);const h=raio.intersectObjects(pecas,false)[0];
+ sel?.material.emissive.set(0);sel=h?.object;sel?.material.emissive.set(0x5a2000);$('nome').textContent=sel?sel.name+(sel.userData.impresso?'':' (comprado)'):'Toque numa peça';desenha()});
+const ro=new ResizeObserver(()=>{const w=v.clientWidth,h=v.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?38:28;cam.updateProjectionMatrix();desenha()});ro.observe(v);
+$('nome').textContent='Toque numa peça';aplica();window.pronto=1;
+</script></body></html>
